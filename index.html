@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kirtan Connect – Divine Music. Blessed Moments. Lifelong Memories.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --saffron: #D4871A; --saffron-light: #F0A832; --crimson: #8B1A1A;
+    --dark-navy: #1A1F3A; --cream: #FDF6EE; --warm-white: #FFFAF4;
+    --text-dark: #1C1C1C; --text-muted: #555; --border: #E8D9C5;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; color: var(--text-dark); background: #fff; line-height: 1.6; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100; background: #fff;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 68px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.07);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; }
+  .nav-logo-icon { font-size: 28px; }
+  .nav-logo-text { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--text-dark); }
+  .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text-dark); font-size: 15px; font-weight: 500; transition: color .2s; }
+  .nav-links a.active, .nav-links a:hover { color: var(--saffron); }
+  .btn-book-nav {
+    background: var(--dark-navy); color: #fff; border: none; border-radius: 6px;
+    padding: 10px 22px; font-size: 14px; font-weight: 600; cursor: pointer; transition: background .2s;
+  }
+  .btn-book-nav:hover { background: #2a3060; }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 520px; display: flex; align-items: center;
+    overflow: hidden; padding: 60px 5%;
+  }
+  /* ══════════════════════════════════════════════════════
+     HERO BACKGROUND IMAGE — replace URL below with your own
+     photo of ISKCON devotees or home kirtan gathering
+  ══════════════════════════════════════════════════════ */
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+	background: url('images/background.png') center/cover no-repeat;
+    opacity: 1;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(15,8,2,0.82) 0%, rgba(15,8,2,0.55) 55%, rgba(15,8,2,0.15) 100%);
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 500px; }
+  .hero-content h1 { font-family: 'Playfair Display', serif; font-size: clamp(32px, 4.5vw, 52px); font-weight: 700; color: #fff; line-height: 1.15; }
+  .hero-content h1 span { color: var(--saffron-light); }
+  .hero-content p { color: rgba(255,255,255,.85); font-size: 16px; margin: 18px 0 28px; max-width: 380px; }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-hero {
+    display: flex; align-items: center; gap: 10px;
+    padding: 13px 22px; border-radius: 6px; border: none;
+    font-size: 14px; font-weight: 600; cursor: pointer; transition: transform .15s, box-shadow .15s;
+  }
+  .btn-hero:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+  .btn-hero-register { background: var(--saffron); color: #fff; }
+  .btn-hero-book { background: var(--crimson); color: #fff; }
+  .btn-hero-icon { font-size: 20px; }
+  .btn-hero-label { text-align: left; }
+  .btn-hero-label small { display: block; font-weight: 400; font-size: 11px; opacity: .85; }
+  .hero-qr-card {
+    position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+    background: #fff; border-radius: 12px; padding: 22px 24px;
+    text-align: center; box-shadow: 0 8px 40px rgba(0,0,0,.3);
+    z-index: 3; min-width: 190px;
+  }
+  .hero-qr-card h4 { font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+  .hero-qr-card p { font-size: 12px; color: var(--text-muted); margin-bottom: 14px; }
+  /* ══════════════════════════════════════════════════════
+     QR CODE PLACEHOLDER — swap the div.qr-placeholder with:
+     <img src="your-qr.png" style="width:130px;height:130px;border-radius:8px;" alt="App QR">
+  ══════════════════════════════════════════════════════ */
+  .qr-placeholder {
+    width: 130px; height: 130px; margin: 0 auto 14px;
+    background: #f0f0f0; border: 2px dashed #bbb; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 6px; color: #888; font-size: 12px; text-align: center; padding: 10px;
+  }
+  .qr-placeholder span { font-size: 28px; }
+  .btn-google-play {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #000; color: #fff; border-radius: 7px;
+    padding: 9px 16px; font-size: 12px; font-weight: 500;
+    text-decoration: none; width: 100%; justify-content: center;
+  }
+
+  /* COMMONS */
+  section { padding: 72px 5%; }
+  .section-title { text-align: center; margin-bottom: 48px; }
+  .section-title h2 { font-family: 'Playfair Display', serif; font-size: clamp(26px, 3vw, 36px); font-weight: 700; color: var(--text-dark); }
+  .divider-icon { text-align: center; margin: 8px 0; font-size: 20px; color: var(--saffron); }
+
+  /* WHY CHOOSE */
+  .why-section { background: var(--warm-white); }
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; max-width: 1000px; margin: 0 auto; }
+  .why-card { text-align: center; padding: 10px; }
+  .why-icon { font-size: 40px; margin-bottom: 14px; }
+  .why-card h3 { font-weight: 700; font-size: 16px; color: var(--saffron); margin-bottom: 8px; }
+  .why-card p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+
+  /* FOR MANDLIES / DEVOTEES */
+  .for-section { background: var(--cream); padding: 72px 5%; }
+  .for-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 32px; align-items: center; max-width: 1100px; margin: 0 auto; }
+  .for-card { background: var(--warm-white); border-radius: 14px; padding: 36px 32px; }
+  .for-card .for-icon { font-size: 40px; margin-bottom: 12px; }
+  .for-card h3 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; margin-bottom: 8px; color: var(--text-dark); }
+  .for-card p { font-size: 14px; color: var(--text-muted); margin-bottom: 18px; }
+  .for-card ul { list-style: none; margin-bottom: 28px; }
+  .for-card ul li { font-size: 14px; color: var(--text-muted); padding: 4px 0; display: flex; align-items: center; gap: 8px; }
+  .for-card ul li::before { content: '✓'; color: var(--saffron); font-weight: 700; }
+  /* ══════════════════════════════════════════════════════
+     CENTER SECTION IMAGE — kirtan mandli performing on stage
+     Replace src with your own photo
+  ══════════════════════════════════════════════════════ */
+  .for-center-img {
+    width: 280px; height: 340px; border-radius: 14px;
+    object-fit: cover; box-shadow: 0 8px 40px rgba(0,0,0,.22);
+    display: block;
+  }
+
+  .btn-primary {
+    background: var(--saffron); color: #fff; border: none; border-radius: 6px;
+    padding: 13px 28px; font-size: 14px; font-weight: 700; cursor: pointer; transition: background .2s;
+  }
+  .btn-primary:hover { background: var(--saffron-light); }
+  .btn-crimson {
+    background: var(--crimson); color: #fff; border: none; border-radius: 6px;
+    padding: 13px 28px; font-size: 14px; font-weight: 700; cursor: pointer; transition: background .2s;
+  }
+  .btn-crimson:hover { background: #a01f1f; }
+  .btn-navy {
+    background: var(--dark-navy); color: #fff; border: none; border-radius: 6px;
+    padding: 13px 28px; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+
+  /* AT YOUR HOME SECTION */
+  .home-section { background: var(--dark-navy); padding: 72px 5%; }
+  .home-section .section-title h2 { color: #fff; }
+  .home-section .section-title p { color: rgba(255,255,255,.65); font-size: 16px; margin-top: 10px; }
+  .home-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  /* ══════════════════════════════════════════════════════
+     HOME KIRTAN CARDS — 3 photos of devotees doing kirtan
+     at home / ISKCON style. Replace each src with your photo.
+  ══════════════════════════════════════════════════════ */
+  .home-card { border-radius: 14px; overflow: hidden; position: relative; aspect-ratio: 4/3; }
+  .home-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+  .home-card:hover img { transform: scale(1.04); }
+  .home-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(transparent 40%, rgba(10,5,0,0.78) 100%);
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 22px 20px;
+  }
+  .home-card-overlay h4 { color: #fff; font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .home-card-overlay p { color: rgba(255,255,255,.7); font-size: 13px; }
+  .home-card-badge {
+    display: inline-block; background: var(--saffron); color: #fff;
+    font-size: 11px; font-weight: 700; border-radius: 20px;
+    padding: 3px 10px; margin-bottom: 8px; width: fit-content;
+  }
+
+  /* GALLERY */
+  .gallery-section { background: var(--warm-white); }
+  .gallery-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; max-width: 1100px; margin: 0 auto 36px; }
+  /* ══════════════════════════════════════════════════════
+     GALLERY ITEMS — 5 devotional photos.
+     Each .gallery-item contains an <img> + label.
+     Replace each src with your actual photo.
+  ══════════════════════════════════════════════════════ */
+  .gallery-item {
+    border-radius: 10px; overflow: hidden; aspect-ratio: 1;
+    position: relative; display: flex; align-items: flex-end;
+  }
+  .gallery-item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+  .gallery-item:hover img { transform: scale(1.06); }
+  .gallery-label {
+    position: relative; z-index: 2;
+    width: 100%;
+    background: linear-gradient(transparent, rgba(0,0,0,.72));
+    padding: 28px 10px 10px; color: #fff; font-size: 12px; font-weight: 600; text-align: center;
+  }
+  .gallery-cta { text-align: center; }
+
+  /* HOW IT WORKS */
+  .how-section { background: var(--cream); }
+  .steps-row { display: flex; align-items: flex-start; justify-content: center; gap: 0; max-width: 900px; margin: 0 auto; }
+  .step { text-align: center; flex: 1; padding: 0 10px; position: relative; }
+  .step-icon-wrap {
+    width: 72px; height: 72px; border-radius: 50%;
+    border: 2px solid var(--saffron); background: var(--warm-white);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px; font-size: 28px;
+  }
+  .step:not(:last-child)::after {
+    content: ''; position: absolute; top: 36px; left: calc(50% + 36px);
+    width: calc(100% - 72px); height: 2px;
+    border-top: 2px dashed var(--saffron); opacity: .5;
+  }
+  .step h4 { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .step p { font-size: 13px; color: var(--text-muted); }
+
+  /* CTA BANNER */
+  .cta-banner {
+    background: linear-gradient(135deg, #1A1F3A 0%, #2d1f0a 100%);
+    padding: 64px 5%;
+    display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap;
+    position: relative; overflow: hidden;
+  }
+  /* ══════════════════════════════════════════════════════
+     CTA BANNER BACKGROUND — subtle devotional photo behind text
+     Replace URL or remove ::before to use plain gradient
+  ══════════════════════════════════════════════════════ */
+  .cta-banner::before {
+    content: ''; position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1608501947097-86951ad73fea?w=1400&q=75') center/cover no-repeat;
+    opacity: .12;
+  }
+  .cta-banner > * { position: relative; z-index: 1; }
+  .cta-banner h2 { font-family: 'Playfair Display', serif; font-size: clamp(24px, 3vw, 36px); color: #fff; max-width: 420px; }
+  .cta-banner p { color: rgba(255,255,255,.7); font-size: 15px; margin: 12px 0 28px; max-width: 400px; }
+  .cta-badges { display: flex; gap: 32px; flex-wrap: wrap; }
+  .cta-badge { text-align: center; color: rgba(255,255,255,.85); }
+  .cta-badge span.icon { font-size: 32px; display: block; margin-bottom: 6px; }
+  .cta-badge p { font-size: 13px; font-weight: 600; }
+
+  /* FOOTER */
+  footer { background: #0f1326; padding: 56px 5% 28px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 40px; }
+  .footer-brand .nav-logo-text { color: #fff; font-size: 20px; }
+  .footer-brand p { color: rgba(255,255,255,.55); font-size: 13px; margin: 14px 0 20px; max-width: 220px; line-height: 1.7; }
+  .social-links { display: flex; gap: 12px; }
+  .social-link { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.7); font-size: 15px; text-decoration: none; transition: background .2s; }
+  .social-link:hover { background: var(--saffron); color: #fff; }
+  .footer-col h4 { color: #fff; font-size: 14px; font-weight: 700; margin-bottom: 16px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 9px; }
+  .footer-col ul a { color: rgba(255,255,255,.55); font-size: 13px; text-decoration: none; transition: color .2s; }
+  .footer-col ul a:hover { color: var(--saffron-light); }
+  .footer-qr h4 { color: #fff; font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .footer-qr p { color: rgba(255,255,255,.55); font-size: 12px; margin-bottom: 12px; }
+  .footer-qr-box {
+    width: 100px; height: 100px; background: #f0f0f0; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 4px; margin-bottom: 12px;
+    border: 1.5px dashed #bbb; font-size: 11px; color: #888; text-align: center; padding: 8px;
+  }
+  .footer-qr-box span { font-size: 24px; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,.1); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .footer-bottom p { color: rgba(255,255,255,.4); font-size: 12px; }
+  .footer-bottom-links { display: flex; gap: 20px; }
+  .footer-bottom-links a { color: rgba(255,255,255,.4); font-size: 12px; text-decoration: none; }
+  .footer-bottom-links a:hover { color: rgba(255,255,255,.7); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .for-grid { grid-template-columns: 1fr; }
+    .for-center-img { width: 100%; height: 220px; }
+    .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+    .home-grid { grid-template-columns: 1fr; }
+    .hero-qr-card { position: static; transform: none; margin-top: 30px; }
+    .hero { flex-direction: column; align-items: flex-start; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .steps-row { flex-wrap: wrap; gap: 24px; }
+    .step:not(:last-child)::after { display: none; }
+    nav { padding: 0 4%; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr; }
+    .cta-banner { text-align: center; }
+    .cta-badges { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ───── NAV ───── -->
+<nav>
+  <div class="nav-logo">
+    <span class="nav-logo-icon">🪷</span>
+    <span class="nav-logo-text">Kirtan Connect</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#mandlies">For Mandlies</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#contact">Contact Us</a></li>
+  </ul>
+  <button class="btn-book-nav" onclick="document.getElementById('app-download').scrollIntoView({behavior:'smooth'})">Book Mandli</button>
+</nav>
+
+<!-- ───── HERO ───── -->
+<!--
+  ╔══════════════════════════════════════════════════════════╗
+  ║  HERO BACKGROUND IMAGE                                  ║
+  ║  To replace: find .hero::before in <style> above        ║
+  ║  Change the background: url('...') to your own image    ║
+  ║  Best size: 1600×900px, devotees doing kirtan at home   ║
+  ╚══════════════════════════════════════════════════════════╝
+-->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Divine Music.<br>Blessed Moments.<br><span>Lifelong Memories.</span></h1>
+    <p>Bring the power of kirtan to your home. Book experienced kirtan mandlies for your spiritual gatherings, festivals and special occasions.</p>
+    <div class="hero-btns">
+      <button class="btn-hero btn-hero-register" onclick="document.getElementById('mandlies').scrollIntoView({behavior:'smooth'})">
+        <span class="btn-hero-icon">👥</span>
+        <span class="btn-hero-label">Register Mandli<small>For Local Mandlies</small></span>
+      </button>
+      <button class="btn-hero btn-hero-book" onclick="document.getElementById('app-download').scrollIntoView({behavior:'smooth'})">
+        <span class="btn-hero-icon">🎵</span>
+        <span class="btn-hero-label">Book Mandli<small>For Devotees</small></span>
+      </button>
+    </div>
+  </div>
+
+  <!--
+    ╔══════════════════════════════════════════════════════════╗
+    ║  QR CODE CARD                                           ║
+    ║  Replace the div.qr-placeholder with:                  ║
+    ║  <img src="your-qr.png" style="width:130px;            ║
+    ║    height:130px;border-radius:8px;" alt="App QR">      ║
+    ╚══════════════════════════════════════════════════════════╝
+  -->
+  <div class="hero-qr-card" id="app-download">
+    <h4>Book Mandli on<br>Our Android App</h4>
+    <p>Scan to Download</p>
+    <div class="qr-placeholder">
+      <span>📱</span>
+      Add Your App<br>QR Code Here
+    </div>
+    <a href="#" class="btn-google-play">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M3.18 23.76a2 2 0 0 0 2.22-.09l11.69-6.74-2.55-2.55-11.36 9.38zM.24 1.63a2 2 0 0 0-.24.92v18.9c0 .33.08.64.24.91l.1.1 10.58-10.58v-.25L.34 1.53l-.1.1zM20.77 10.23l-2.98-1.72-2.85 2.85 2.85 2.85 3-1.73c.86-.5.86-1.75-.02-2.25zM3.18.24l11.37 11.37-2.55 2.55L3.18.33a2 2 0 0 1 0-.09z"/></svg>
+      GET IT ON Google Play
+    </a>
+  </div>
+</section>
+
+<!-- ───── WHY CHOOSE ───── -->
+<section class="why-section" id="about">
+  <div class="section-title">
+    <h2>Why Choose Kirtan Connect?</h2>
+    <div class="divider-icon">🪷</div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">👥</div>
+      <h3>Authentic &amp; Devotional</h3>
+      <p>Connect with authentic kirtan mandlies who uphold the tradition of bhakti.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📅</div>
+      <h3>Easy &amp; Convenient</h3>
+      <p>Search, connect and book your mandli easily through our app.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">✅</div>
+      <h3>Verified Mandlies</h3>
+      <p>All mandlies are verified for quality, reliability and devotional experience.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📍</div>
+      <h3>Local &amp; Trusted</h3>
+      <p>Find mandlies in your area and support local devotional communities.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ───── FOR MANDLIES / DEVOTEES ───── -->
+<section class="for-section" id="mandlies">
+  <div class="for-grid">
+    <!-- Left card -->
+    <div class="for-card">
+      <div class="for-icon">👥</div>
+      <h3>For Local Mandlies</h3>
+      <p>Grow your devotional seva and reach more devotees.</p>
+      <ul>
+        <li>Create your mandli profile</li>
+        <li>Show your services &amp; areas</li>
+        <li>Get more bookings</li>
+        <li>Build your reputation</li>
+      </ul>
+      <button class="btn-primary">Register Your Mandli</button>
+    </div>
+
+    <!--
+      ╔══════════════════════════════════════════════════════════╗
+      ║  CENTER IMAGE — Kirtan Mandli performing on stage       ║
+      ║  Ideal: ISKCON devotees in saffron robes singing        ║
+      ║  To replace src with your own photo (280×340px ideal)   ║
+      ╚══════════════════════════════════════════════════════════╝
+    -->
+    <img src="images/center-img.png" alt="Kirtan Mandli performing on stage" width="280" height="340">
+
+    <!-- Right card -->
+    <div class="for-card" id="devotees">
+      <div class="for-icon">👥</div>
+      <h3>For Devotees</h3>
+      <p>Invite divine kirtan to your home and make every occasion blessed.</p>
+      <ul>
+        <li>Find mandlies near you</li>
+        <li>Check availability</li>
+        <li>Book easily on our app</li>
+        <li>Enjoy blissful kirtan</li>
+      </ul>
+      <button class="btn-crimson" onclick="document.getElementById('app-download').scrollIntoView({behavior:'smooth'})">Book Mandli Now</button>
+      <p style="font-size:12px;color:var(--text-muted);margin-top:8px;">Scan QR in the header</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     AT YOUR HOME SECTION — NEW
+     3 cards showing devotees doing kirtan at home / ISKCON style
+     Replace each <img src="..."> with your actual photos
+═══════════════════════════════════════════════════════════ -->
+<section class="home-section" id="at-home">
+  <div class="section-title">
+    <h2>Kirtan at Your Home</h2>
+    <div class="divider-icon">🪷</div>
+    <p>Experience the divine atmosphere of kirtan right in your living room,<br>just like ISKCON devotees bring bhakti to every home.</p>
+  </div>
+  <div class="home-grid">
+
+    <!--
+      HOME CARD 1
+      Replace src below with a photo of:
+      ISKCON devotees / kirtan group performing inside a home
+      Recommended size: 800×600px
+    -->
+    <div class="home-card">
+	  <img src="images/home-kirtan-third.png" alt="ISKCON devotees doing kirtan at home" width="800" height="85">
+      <div class="home-card-overlay">
+        <span class="home-card-badge">Birthday Celebration</span>
+        <h4>Home Kirtan Satsang</h4>
+        <p>Blessed evenings with devotees &amp; family</p>
+      </div>
+    </div>
+
+    <!--
+      HOME CARD 2
+      Replace src below with a photo of:
+      Griha Pravesh / house warming kirtan ceremony
+      Recommended size: 800×600px
+    -->
+    <div class="home-card">
+	  <img src="images/welcome-home-card.png" alt="Kirtan at griha pravesh ceremony" width="800" height="85">
+      <div class="home-card-overlay">
+        <span class="home-card-badge">Griha Pravesh</span>
+        <h4>Auspicious Beginnings</h4>
+        <p>Fill your new home with holy vibrations</p>
+      </div>
+    </div>
+
+    <!--
+      HOME CARD 3
+      Replace src below with a photo of:
+      Anniversary / festive kirtan gathering at home
+      Recommended size: 800×600px
+    -->
+    <div class="home-card">
+	  <img src="images/janamasthmi-card.png" alt="Festive kirtan gathering" width="800" height="85">
+      <div class="home-card-overlay">
+        <span class="home-card-badge">Festival Special</span>
+        <h4>Janmashtami &amp; Festivals</h4>
+        <p>Celebrate every festival the devotional way</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ───── GALLERY ───── -->
+<section class="gallery-section" id="gallery">
+  <div class="section-title">
+    <h2>Moments of Devotion</h2>
+    <div class="divider-icon">🪷</div>
+  </div>
+  <div class="gallery-grid">
+
+    <!--
+      GALLERY PHOTO 1 — ISKCON Kirtan Mandli
+      Replace src with your photo of ISKCON kirtan group
+    -->
+    <div class="gallery-item">
+		<img src="images/iskon-kirtan-first.png" alt="ISKCON Kirtan Mandli" width="400" height="80">
+		
+      <div class="gallery-label">ISKCON Kirtan Mandli</div>
+    </div>
+
+    <!--
+      GALLERY PHOTO 2 — Harinaam Sankirtan
+      Replace src with your photo of street/group sankirtan
+    -->
+    <div class="gallery-item">
+	  <img src="images/harinam-kirtan-second.png" alt="Harinaam Sankirtan" width="400" height="80">
+      <div class="gallery-label">Harinaam Sankirtan</div>
+    </div>
+
+    <!--
+      GALLERY PHOTO 3 — Ladies Kirtan Mandli
+      Replace src with your photo of ladies kirtan group
+    -->
+    <div class="gallery-item">
+	  <img src="images/home-kirtan-third.png" alt="Ladies Kirtan Mandli" width="400" height="80">
+      <div class="gallery-label">Ladies Kirtan Mandli</div>
+    </div>
+
+    <!--
+      GALLERY PHOTO 4 — Youth Kirtan Group
+      Replace src with your photo of youth performing kirtan
+    -->
+    <div class="gallery-item">
+	  <img src="images/youth-kirtan-group-fourth.png" alt="Youth Kirtan Group" width="400" height="80">
+      <div class="gallery-label">Youth Kirtan Group</div>
+    </div>
+
+    <!--
+      GALLERY PHOTO 5 — Evening Bhajan Sandhya
+      Replace src with your photo of evening bhajan session
+    -->
+    <div class="gallery-item">
+	   <img src="images/bhajan-sandhya-fifth.png" alt="Evening Bhajan Sandhya" width="400" height="80">
+      <div class="gallery-label">Evening Bhajan Sandhya</div>
+    </div>
+
+  </div>
+  <div class="gallery-cta">
+    <button class="btn-navy">View Full Gallery</button>
+  </div>
+</section>
+
+<!-- ───── HOW IT WORKS ───── -->
+<section class="how-section" id="how">
+  <div class="section-title">
+    <h2>How Kirtan Connect Works</h2>
+    <div class="divider-icon">🪷</div>
+  </div>
+  <div class="steps-row">
+    <div class="step">
+      <div class="step-icon-wrap">🔍</div>
+      <h4>1. Search</h4>
+      <p>Enter your city and event date to find available mandlies.</p>
+    </div>
+    <div class="step">
+      <div class="step-icon-wrap">📅</div>
+      <h4>2. Choose</h4>
+      <p>View profiles, experience, and availability. Select the best fit for your event.</p>
+    </div>
+    <div class="step">
+      <div class="step-icon-wrap">📋</div>
+      <h4>3. Book</h4>
+      <p>Confirm your booking securely through our easy process.</p>
+    </div>
+    <div class="step">
+      <div class="step-icon-wrap">🎵</div>
+      <h4>4. Celebrate</h4>
+      <p>Enjoy a blissful kirtan experience at your home with your loved ones.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ───── CTA BANNER ───── -->
+<!--
+  CTA background image set via .cta-banner::before in <style>
+  Replace the URL there with your own devotional photo
+-->
+<div class="cta-banner" id="contact">
+  <div>
+    <h2>Make Your Occasion Divine</h2>
+    <p>Whether it's a birthday, griha pravesh, anniversary, or any auspicious occasion – let the holy name fill your home with peace and joy.</p>
+    <button class="btn-primary" onclick="document.getElementById('app-download').scrollIntoView({behavior:'smooth'})">Book a Kirtan Mandli Now</button>
+  </div>
+  <div class="cta-badges">
+    <div class="cta-badge"><span class="icon">✅</span><p>Trusted &amp; Verified<br>Mandlies</p></div>
+    <div class="cta-badge"><span class="icon">🎧</span><p>Dedicated<br>Support</p></div>
+    <div class="cta-badge"><span class="icon">⭐</span><p>Devotional<br>Experience</p></div>
+  </div>
+</div>
+
+<!-- ───── FOOTER ───── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo" style="margin-bottom:0">
+        <span style="font-size:22px">🪷</span>
+        <span class="nav-logo-text">Kirtan Connect</span>
+      </div>
+      <p>Connecting devotees and kirtan mandlies to spread the holy name and devotion through music.</p>
+      <div class="social-links">
+        <a class="social-link" href="#">f</a>
+        <a class="social-link" href="#">in</a>
+        <a class="social-link" href="#">▶</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#mandlies">For Mandlies</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>For Mandlies</h4>
+      <ul>
+        <li><a href="#">Register Mandli</a></li>
+        <li><a href="#">Mandli Guidelines</a></li>
+        <li><a href="#">Benefits</a></li>
+        <li><a href="#">FAQs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>For Devotees</h4>
+      <ul>
+        <li><a href="#">How to Book</a></li>
+        <li><a href="#">FAQs</a></li>
+      </ul>
+    </div>
+    <div class="footer-qr">
+      <h4>Download Our App</h4>
+      <p>Scan to download<br>Kirtan Connect App</p>
+      <!--
+        Replace this div with:
+        <img src="your-footer-qr.png" style="width:100px;height:100px;border-radius:8px;margin-bottom:12px;" alt="App QR">
+      -->
+      <div class="footer-qr-box">
+        <span>📱</span>Your QR<br>Here
+      </div>
+      <a href="#" class="btn-google-play" style="font-size:11px;padding:8px 12px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M3.18 23.76a2 2 0 0 0 2.22-.09l11.69-6.74-2.55-2.55-11.36 9.38zM.24 1.63a2 2 0 0 0-.24.92v18.9c0 .33.08.64.24.91l.1.1 10.58-10.58v-.25L.34 1.53l-.1.1zM20.77 10.23l-2.98-1.72-2.85 2.85 2.85 2.85 3-1.73c.86-.5.86-1.75-.02-2.25zM3.18.24l11.37 11.37-2.55 2.55L3.18.33a2 2 0 0 1 0-.09z"/></svg>
+        GET IT ON Google Play
+      </a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Kirtan Connect. All rights reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms &amp; Conditions</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
