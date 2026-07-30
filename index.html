@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kirtan Connect – Divine Music. Blessed Moments. Lifelong Memories.</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="images/app-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,7 +26,10 @@
     box-shadow: 0 2px 12px rgba(0,0,0,.07);
   }
   .nav-logo { display: flex; align-items: center; gap: 10px; }
-  .nav-logo-icon { font-size: 28px; }
+  .nav-logo-icon {
+    width: 42px; height: 42px; display: block; flex: 0 0 auto;
+    object-fit: cover; border-radius: 10px;
+  }
   .nav-logo-text { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--text-dark); }
   .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
   .nav-links a { text-decoration: none; color: var(--text-dark); font-size: 15px; font-weight: 500; transition: color .2s; }
@@ -84,13 +89,11 @@
      QR CODE PLACEHOLDER — swap the div.qr-placeholder with:
      <img src="your-qr.png" style="width:130px;height:130px;border-radius:8px;" alt="App QR">
   ══════════════════════════════════════════════════════ */
-  .qr-placeholder {
-    width: 130px; height: 130px; margin: 0 auto 14px;
-    background: #f0f0f0; border: 2px dashed #bbb; border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    flex-direction: column; gap: 6px; color: #888; font-size: 12px; text-align: center; padding: 10px;
+  .app-qr-image {
+    display: block; width: 130px; height: 130px; margin: 0 auto 14px;
+    border: 1px solid #e5e5e5; border-radius: 8px;
   }
-  .qr-placeholder span { font-size: 28px; }
+  .testing-note { display: block; margin: -6px 0 10px; color: #8B5A16; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
   .btn-google-play {
     display: inline-flex; align-items: center; gap: 8px;
     background: #000; color: #fff; border-radius: 7px;
@@ -244,6 +247,12 @@
   .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 40px; }
   .footer-brand .nav-logo-text { color: #fff; font-size: 20px; }
   .footer-brand p { color: rgba(255,255,255,.55); font-size: 13px; margin: 14px 0 20px; max-width: 220px; line-height: 1.7; }
+  .footer-brand .footer-email {
+    display: inline-flex; align-items: center; gap: 7px; margin: -6px 0 18px;
+    color: rgba(255,255,255,.72); font-size: 12px; text-decoration: none;
+    transition: color .2s;
+  }
+  .footer-brand .footer-email:hover { color: var(--saffron-light); }
   .social-links { display: flex; gap: 12px; }
   .social-link { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.7); font-size: 15px; text-decoration: none; transition: background .2s; }
   .social-link:hover { background: var(--saffron); color: #fff; }
@@ -261,6 +270,7 @@
     border: 1.5px dashed #bbb; font-size: 11px; color: #888; text-align: center; padding: 8px;
   }
   .footer-qr-box span { font-size: 24px; }
+  .footer-qr-image { display: block; width: 100px; height: 100px; margin-bottom: 12px; border-radius: 8px; background: #fff; }
   .footer-bottom { border-top: 1px solid rgba(255,255,255,.1); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
   .footer-bottom p { color: rgba(255,255,255,.4); font-size: 12px; }
   .footer-bottom-links { display: flex; gap: 20px; }
@@ -303,7 +313,7 @@
 <!-- ───── NAV ───── -->
 <nav>
   <div class="nav-logo">
-    <span class="nav-logo-icon">🪷</span>
+    <img class="nav-logo-icon" src="images/app-icon.png" alt="Kirtan Connect logo" width="42" height="42">
     <span class="nav-logo-text">Kirtan Connect</span>
   </div>
   <ul class="nav-links">
@@ -353,11 +363,9 @@
   <div class="hero-qr-card" id="app-download">
     <h4>Book Mandli on<br>Our Android App</h4>
     <p>Scan to Download</p>
-    <div class="qr-placeholder">
-      <span>📱</span>
-      Add Your App<br>QR Code Here
-    </div>
-    <a href="#" class="btn-google-play">
+    <img class="app-qr-image" src="images/google-play-test-qr.png" alt="Scan to open the Kirtan Connect Android testing release on Google Play" width="130" height="130">
+    <small class="testing-note">Testing release</small>
+    <a href="https://play.google.com/store/apps/details?id=com.kirtanconnect.app" class="btn-google-play" target="_blank" rel="noopener noreferrer">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M3.18 23.76a2 2 0 0 0 2.22-.09l11.69-6.74-2.55-2.55-11.36 9.38zM.24 1.63a2 2 0 0 0-.24.92v18.9c0 .33.08.64.24.91l.1.1 10.58-10.58v-.25L.34 1.53l-.1.1zM20.77 10.23l-2.98-1.72-2.85 2.85 2.85 2.85 3-1.73c.86-.5.86-1.75-.02-2.25zM3.18.24l11.37 11.37-2.55 2.55L3.18.33a2 2 0 0 1 0-.09z"/></svg>
       GET IT ON Google Play
     </a>
@@ -611,14 +619,22 @@
   <div class="footer-grid">
     <div class="footer-brand">
       <div class="nav-logo" style="margin-bottom:0">
-        <span style="font-size:22px">🪷</span>
+        <img class="nav-logo-icon" src="images/app-icon.png" alt="Kirtan Connect logo" width="42" height="42">
         <span class="nav-logo-text">Kirtan Connect</span>
       </div>
       <p>Connecting devotees and kirtan mandlies to spread the holy name and devotion through music.</p>
+      <a class="footer-email" href="mailto:connectbykirtan@gmail.com" aria-label="Email Kirtan Connect">
+        <span aria-hidden="true">✉</span> connectbykirtan@gmail.com
+      </a>
       <div class="social-links">
-        <a class="social-link" href="#">f</a>
-        <a class="social-link" href="#">in</a>
-        <a class="social-link" href="#">▶</a>
+        <a class="social-link" href="https://www.facebook.com/profile.php?id=61592043054084" target="_blank" rel="noopener noreferrer" aria-label="Kirtan Connect on Facebook">f</a>
+        <a class="social-link" href="https://www.instagram.com/kirtanconnect/" target="_blank" rel="noopener noreferrer" aria-label="Kirtan Connect on Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </a>
       </div>
     </div>
     <div class="footer-col">
@@ -650,22 +666,16 @@
     </div>
     <div class="footer-qr">
       <h4>Download Our App</h4>
-      <p>Scan to download<br>Kirtan Connect App</p>
-      <!--
-        Replace this div with:
-        <img src="your-footer-qr.png" style="width:100px;height:100px;border-radius:8px;margin-bottom:12px;" alt="App QR">
-      -->
-      <div class="footer-qr-box">
-        <span>📱</span>Your QR<br>Here
-      </div>
-      <a href="#" class="btn-google-play" style="font-size:11px;padding:8px 12px;">
+      <p>Android testing release<br>Scan to open Google Play</p>
+      <img class="footer-qr-image" src="images/google-play-test-qr.png" alt="Scan to open the Kirtan Connect Android testing release on Google Play" width="100" height="100" loading="lazy">
+      <a href="https://play.google.com/store/apps/details?id=com.kirtanconnect.app" class="btn-google-play" style="font-size:11px;padding:8px 12px;" target="_blank" rel="noopener noreferrer">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M3.18 23.76a2 2 0 0 0 2.22-.09l11.69-6.74-2.55-2.55-11.36 9.38zM.24 1.63a2 2 0 0 0-.24.92v18.9c0 .33.08.64.24.91l.1.1 10.58-10.58v-.25L.34 1.53l-.1.1zM20.77 10.23l-2.98-1.72-2.85 2.85 2.85 2.85 3-1.73c.86-.5.86-1.75-.02-2.25zM3.18.24l11.37 11.37-2.55 2.55L3.18.33a2 2 0 0 1 0-.09z"/></svg>
         GET IT ON Google Play
       </a>
     </div>
   </div>
   <div class="footer-bottom">
-    <p>© 2025 Kirtan Connect. All rights reserved.</p>
+    <p>© 2026 Kirtan Connect. All rights reserved.</p>
     <div class="footer-bottom-links">
 		<a href="privacy-policy.html">Privacy Policy</a>
 		<a href="terms.html">Terms & Conditions</a>
