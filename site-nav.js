@@ -1,12 +1,10 @@
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-site-nav]').forEach((nav) => {
     const toggle = nav.querySelector('[data-menu-toggle]');
-    const checkbox = nav.querySelector('[data-menu-checkbox]');
     const menu = nav.querySelector('[data-menu]');
-    if (!toggle || !checkbox || !menu) return;
+    if (!toggle || !menu) return;
 
     const setOpen = (open) => {
-      checkbox.checked = open;
       menu.classList.toggle('is-open', open);
       toggle.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', String(open));
@@ -16,8 +14,8 @@ document.addEventListener('DOMContentLoaded', () => {
       );
     };
 
-    checkbox.addEventListener('change', () => {
-      setOpen(checkbox.checked);
+    toggle.addEventListener('click', () => {
+      setOpen(!menu.classList.contains('is-open'));
     });
 
     menu.querySelectorAll('a').forEach((link) => {
