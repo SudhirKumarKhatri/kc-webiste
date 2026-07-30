@@ -7,6 +7,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="images/app-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="site-nav.js" defer></script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -34,6 +35,17 @@
   .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
   .nav-links a { text-decoration: none; color: var(--text-dark); font-size: 15px; font-weight: 500; transition: color .2s; }
   .nav-links a.active, .nav-links a:hover { color: var(--saffron); }
+  .mobile-nav-cta { display: none; }
+  .menu-toggle {
+    display: none; width: 42px; height: 42px; padding: 9px; border: 1px solid var(--border);
+    border-radius: 9px; background: #fff; cursor: pointer; flex-direction: column;
+    justify-content: center; gap: 5px;
+  }
+  .menu-toggle span {
+    display: none;
+  }
+  .menu-toggle::before { content: '☰'; color: var(--dark-navy); font-size: 25px; line-height: 1; }
+  .menu-toggle.is-open::before { content: '×'; font-size: 30px; }
   .btn-book-nav {
     background: var(--dark-navy); color: #fff; border: none; border-radius: 6px;
     padding: 10px 22px; font-size: 14px; font-weight: 600; cursor: pointer; transition: background .2s;
@@ -289,9 +301,24 @@
     .steps-row { flex-wrap: wrap; gap: 24px; }
     .step:not(:last-child)::after { display: none; }
     nav { padding: 0 4%; }
-    .nav-links { display: none; }
+    nav .menu-toggle { display: flex !important; align-items: center; }
+    .nav-links {
+      display: none; position: absolute; top: 76px; left: 4%; right: 4%;
+      padding: 10px; border: 1px solid var(--border); border-radius: 14px;
+      background: rgba(255,255,255,.98); box-shadow: 0 18px 45px rgba(22,18,14,.16);
+      flex-direction: column; align-items: stretch; gap: 2px;
+    }
+    .nav-links.is-open { display: flex; }
+    .nav-links li { width: 100%; }
+    .nav-links a { display: block; padding: 11px 12px; border-radius: 8px; }
+    .nav-links a:hover, .nav-links a.active { background: var(--cream); }
+    .mobile-nav-cta { display: block; }
+    .mobile-nav-cta a { background: var(--dark-navy); color: #fff; text-align: center; }
   }
   @media (max-width: 600px) {
+    .nav-logo-text { font-size: 18px; }
+    .nav-logo-icon { width: 38px; height: 38px; border-radius: 9px; }
+    nav > .btn-book-nav { display: none; }
     .gallery-grid { grid-template-columns: repeat(2, 1fr); }
     .footer-grid { grid-template-columns: 1fr; }
     .cta-banner { text-align: center; }
@@ -311,20 +338,24 @@
 <body>
 
 <!-- ───── NAV ───── -->
-<nav>
+<nav data-site-nav>
   <div class="nav-logo">
     <img class="nav-logo-icon" src="images/app-icon.png" alt="Kirtan Connect logo" width="42" height="42">
     <span class="nav-logo-text">Kirtan Connect</span>
   </div>
-  <ul class="nav-links">
+  <ul class="nav-links" id="primary-navigation" data-menu>
     <li><a href="#home" class="active">Home</a></li>
     <li><a href="#about">About Us</a></li>
     <li><a href="#mandlies">For Mandlies</a></li>
     <li><a href="#gallery">Gallery</a></li>
     <li><a href="#how">How It Works</a></li>
     <li><a href="#contact">Contact Us</a></li>
+    <li class="mobile-nav-cta"><a href="#app-download">Book Mandli</a></li>
   </ul>
   <button class="btn-book-nav" onclick="document.getElementById('app-download').scrollIntoView({behavior:'smooth'})">Book Mandli</button>
+  <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false" data-menu-toggle>
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
 <!-- ───── HERO ───── -->

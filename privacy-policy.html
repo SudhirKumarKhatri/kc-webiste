@@ -11,22 +11,27 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="legal.css">
+  <script src="site-nav.js" defer></script>
 </head>
 <body>
-  <nav>
+  <nav data-site-nav>
     <a class="nav-logo" href="index.html" aria-label="Kirtan Connect home">
       <img class="nav-logo-icon" src="images/app-icon.png" alt="" width="42" height="42">
       <span class="nav-logo-text">Kirtan Connect</span>
     </a>
-    <ul class="nav-links">
+    <ul class="nav-links" id="primary-navigation" data-menu>
       <li><a href="index.html">Home</a></li>
       <li><a href="index.html#about">About Us</a></li>
       <li><a href="index.html#mandlies">For Mandlies</a></li>
       <li><a href="index.html#gallery">Gallery</a></li>
       <li><a href="index.html#how">How It Works</a></li>
       <li><a href="index.html#contact">Contact Us</a></li>
+      <li class="mobile-nav-cta"><a href="index.html#app-download">Book Mandli</a></li>
     </ul>
     <a class="btn-book-nav" href="index.html#app-download">Book Mandli</a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false" data-menu-toggle>
+      <span></span><span></span><span></span>
+    </button>
   </nav>
 
   <header class="legal-hero">
