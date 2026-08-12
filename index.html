@@ -288,6 +288,19 @@
   .cta-badge span.icon { font-size: 32px; display: block; margin-bottom: 6px; }
   .cta-badge p { font-size: 13px; font-weight: 600; }
 
+  /* FAQ */
+  .faq-section { padding: 76px 5%; background: linear-gradient(180deg, #fff 0%, #fff8ee 100%); scroll-margin-top: 90px; }
+  .faq-shell { max-width: 900px; margin: 0 auto; }
+  .faq-list { display: grid; gap: 12px; margin-top: 34px; }
+  .faq-item { background: rgba(255,255,255,.92); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 9px 28px rgba(71,42,18,.07); overflow: hidden; transition: border-color .2s, box-shadow .2s; }
+  .faq-item[open] { border-color: rgba(204,91,38,.45); box-shadow: 0 14px 34px rgba(71,42,18,.11); }
+  .faq-question { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 22px; color: var(--dark-navy); font-size: 16px; font-weight: 700; cursor: pointer; list-style: none; }
+  .faq-question::-webkit-details-marker { display: none; }
+  .faq-question::after { content: '+'; flex: 0 0 30px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--cream); color: var(--crimson); font-size: 22px; font-weight: 500; transition: transform .25s, background .25s, color .25s; }
+  .faq-item[open] .faq-question::after { content: '\2212'; transform: rotate(180deg); background: var(--crimson); color: #fff; }
+  .faq-question:focus-visible { outline: 3px solid rgba(204,91,38,.3); outline-offset: -3px; border-radius: 15px; }
+  .faq-answer { padding: 0 70px 20px 22px; color: #5f5b57; font-size: 14px; line-height: 1.75; }
+
   /* FOOTER */
   footer { background: #0f1326; padding: 56px 5% 28px; }
   .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 40px; }
@@ -364,6 +377,9 @@
     .footer-grid { grid-template-columns: 1fr; }
     .cta-banner { text-align: center; }
     .cta-badges { justify-content: center; }
+    .faq-section { padding: 60px 5%; }
+    .faq-question { padding: 17px 16px; font-size: 15px; }
+    .faq-answer { padding: 0 56px 18px 16px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .launch-ticker-track, .launch-dot { animation: none; }
@@ -736,6 +752,46 @@
   CTA background image set via .cta-banner::before in <style>
   Replace the URL there with your own devotional photo
 -->
+<section class="faq-section" id="faq" aria-labelledby="faq-title">
+  <div class="faq-shell">
+    <div class="section-title">
+      <h2 id="faq-title">Frequently Asked Questions</h2>
+      <div class="divider-icon" aria-hidden="true">?</div>
+      <p>Everything you need to know before booking or joining as a Mandli.</p>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary class="faq-question">How does booking a Kirtan Mandli work?</summary>
+        <div class="faq-answer">Search for Mandlis by city and event date, review their profile and availability, then send a booking request through the app. The booking is confirmed after you and the Mandli mutually agree on the event details.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">Are Mandlis on Kirtan Connect verified?</summary>
+        <div class="faq-answer">Mandli profiles go through a verification process before being presented as verified. We still recommend reviewing the profile, discussing your requirements, and confirming all event details directly with the Mandli.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">How are payments arranged?</summary>
+        <div class="faq-answer">Kirtan Connect does not currently collect or process payments. Any donation, honorarium, advance, or other payment is agreed and exchanged directly between the devotee and the selected Mandli.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">What is the cancellation process?</summary>
+        <div class="faq-answer">If you need to cancel, update the booking in the app where available and inform the Mandli as early as possible using the shared contact details. Refunds or payment disputes must be resolved directly between both parties because Kirtan Connect does not process payments.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">Which cities are currently supported?</summary>
+        <div class="faq-answer">Coverage depends on where registered Mandlis are currently available and continues to expand. Search your city in the app to see the latest local availability; if no Mandli appears yet, please check again as new communities join.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">How can a Mandli register?</summary>
+        <div class="faq-answer">Download Kirtan Connect, choose the Mandli registration option, and complete the profile with your services, location, experience, contact details, and availability. Submitted details may be reviewed as part of verification.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">Is Kirtan Connect free to use?</summary>
+        <div class="faq-answer">The app is currently free to download, browse, and create an account. Any event-related donation, honorarium, or fee is a separate arrangement made directly with the Mandli.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
 <div class="cta-banner" id="contact">
   <div>
     <h2>Make Your Occasion Divine</h2>
@@ -789,14 +845,14 @@
         <li><a href="#">Register Mandli</a></li>
         <li><a href="#">Mandli Guidelines</a></li>
         <li><a href="#">Benefits</a></li>
-        <li><a href="#">FAQs</a></li>
+        <li><a href="#faq">FAQs</a></li>
       </ul>
     </div>
     <div class="footer-col">
       <h4>For Devotees</h4>
       <ul>
         <li><a href="#">How to Book</a></li>
-        <li><a href="#">FAQs</a></li>
+        <li><a href="#faq">FAQs</a></li>
       </ul>
     </div>
     <div class="footer-qr">
