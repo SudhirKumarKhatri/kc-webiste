@@ -3,11 +3,66 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kirtan Connect – Divine Music. Blessed Moments. Lifelong Memories.</title>
+<title>Book Kirtan Mandlis in Rajasthan | Kirtan Connect</title>
+<meta name="description" content="Find and book trusted Kirtan Mandlis for bhajan, satsang, jagran and devotional events in Jaipur, Udaipur, Ajmer, Sri Ganganagar, Bikaner and Jodhpur.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#8B1A1A">
+<link rel="canonical" href="https://kirtanconnect.in/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kirtan Connect">
+<meta property="og:title" content="Book Trusted Kirtan Mandlis | Kirtan Connect">
+<meta property="og:description" content="Discover Kirtan Mandlis, request bookings and find public devotional events across supported cities in Rajasthan.">
+<meta property="og:url" content="https://kirtanconnect.in/">
+<meta property="og:image" content="https://kirtanconnect.in/images/background.png">
+<meta property="og:image:width" content="2752">
+<meta property="og:image:height" content="1536">
+<meta property="og:image:alt" content="Kirtan Connect devotional gathering">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Book Trusted Kirtan Mandlis | Kirtan Connect">
+<meta name="twitter:description" content="Find Mandlis and devotional events across supported cities in Rajasthan.">
+<meta name="twitter:image" content="https://kirtanconnect.in/images/background.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="images/app-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="site-nav.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://kirtanconnect.in/#organization",
+      "name": "Kirtan Connect",
+      "url": "https://kirtanconnect.in/",
+      "logo": "https://kirtanconnect.in/images/app-icon.png",
+      "email": "connectbykirtan@gmail.com",
+      "sameAs": [
+        "https://www.instagram.com/kirtanconnect/",
+        "https://www.facebook.com/profile.php?id=61592043054084"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://kirtanconnect.in/#website",
+      "url": "https://kirtanconnect.in/",
+      "name": "Kirtan Connect",
+      "publisher": { "@id": "https://kirtanconnect.in/#organization" },
+      "inLanguage": ["en", "hi"]
+    },
+    {
+      "@type": "MobileApplication",
+      "name": "Kirtan Connect",
+      "operatingSystem": "Android",
+      "applicationCategory": "LifestyleApplication",
+      "url": "https://play.google.com/store/apps/details?id=com.kirtanconnect.app",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.kirtanconnect.app",
+      "image": "https://kirtanconnect.in/images/app-icon.png",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+      "publisher": { "@id": "https://kirtanconnect.in/#organization" }
+    }
+  ]
+}
+</script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -22,17 +77,17 @@
   nav {
     position: sticky; top: 0; z-index: 100; background: #fff;
     border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: space-between;
+    display: flex; align-items: center; justify-content: flex-start;
     padding: 0 5%; height: 68px;
     box-shadow: 0 2px 12px rgba(0,0,0,.07);
   }
-  .nav-logo { display: flex; align-items: center; gap: 10px; }
+  .nav-logo { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
   .nav-logo-icon {
     width: 42px; height: 42px; display: block; flex: 0 0 auto;
     object-fit: cover; border-radius: 10px;
   }
   .nav-logo-text { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--text-dark); }
-  .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+  .nav-links { display: flex; align-items: center; gap: 26px; margin-left: auto; list-style: none; }
   .nav-links a { text-decoration: none; color: var(--text-dark); font-size: 15px; font-weight: 500; transition: color .2s; }
   .nav-links a.active, .nav-links a:hover { color: var(--saffron); }
   .mobile-nav-cta { display: none; }
@@ -47,6 +102,8 @@
   .menu-toggle::before { content: '☰'; color: var(--dark-navy); font-size: 25px; line-height: 1; }
   .menu-toggle.is-open::before { content: '×'; font-size: 30px; }
   .btn-book-nav {
+    display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+    min-height: 40px; margin-left: 24px; white-space: nowrap;
     background: var(--dark-navy); color: #fff; border: none; border-radius: 6px;
     padding: 10px 22px; font-size: 14px; font-weight: 600; cursor: pointer; transition: background .2s;
   }
@@ -123,6 +180,17 @@
     border: 1px solid #e5e5e5; border-radius: 8px;
   }
   .testing-note { display: block; margin: -6px 0 10px; color: #8B5A16; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+  .app-install-callout {
+    position: absolute; right: calc(5% + 230px); top: 50%; z-index: 4;
+    display: flex; align-items: center; gap: 12px; max-width: 250px;
+    padding: 13px 16px; color: #fff; background: rgba(89,22,21,.9);
+    border: 1px solid rgba(255,221,151,.55); border-radius: 14px;
+    box-shadow: 0 10px 28px rgba(0,0,0,.3); transform: translateY(-50%);
+    font-size: 13px; font-weight: 700; line-height: 1.4; backdrop-filter: blur(6px);
+  }
+  .app-install-callout strong { color: #ffd989; }
+  .app-install-arrow { display: inline-block; flex: 0 0 auto; color: #ffd56f; font-size: 34px; line-height: 1; animation: pointToQr 1.15s ease-in-out infinite; }
+  @keyframes pointToQr { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(9px); } }
   .btn-google-play {
     display: inline-flex; align-items: center; gap: 8px;
     background: #000; color: #fff; border-radius: 7px;
@@ -143,6 +211,20 @@
   .why-icon { font-size: 40px; margin-bottom: 14px; }
   .why-card h3 { font-weight: 700; font-size: 16px; color: var(--saffron); margin-bottom: 8px; }
   .why-card p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+
+  /* AVAILABLE CITIES */
+  .cities-section { position: relative; overflow: hidden; background: linear-gradient(135deg, #651c22 0%, #8b2d23 48%, #c87318 100%); }
+  .cities-section::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 15% 30%, rgba(255,222,145,.17), transparent 25%), radial-gradient(circle at 88% 70%, rgba(255,255,255,.1), transparent 24%); pointer-events: none; }
+  .cities-section .section-title { position: relative; margin-bottom: 34px; }
+  .cities-section .section-title h2 { color: #fff; }
+  .cities-section .section-title p { max-width: 620px; margin: 10px auto 0; color: rgba(255,255,255,.78); font-size: 15px; }
+  .cities-section .divider-icon { color: #ffd681; }
+  .cities-grid { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; max-width: 1100px; margin: 0 auto; }
+  .city-card { padding: 20px 12px; text-align: center; color: #fff; background: rgba(255,255,255,.12); border: 1px solid rgba(255,236,190,.32); border-radius: 16px; box-shadow: inset 0 1px 0 rgba(255,255,255,.13); backdrop-filter: blur(5px); transition: transform .22s ease, background .22s ease; }
+  .city-card:hover { transform: translateY(-5px); background: rgba(255,255,255,.2); }
+  .city-card-icon { width: 44px; height: 44px; display: grid; place-items: center; margin: 0 auto 10px; color: #82251f; background: #ffdda0; border-radius: 50%; font-size: 20px; }
+  .city-card h3 { font: 700 17px 'Playfair Display', serif; }
+  .cities-note { position: relative; margin-top: 24px; color: rgba(255,255,255,.72); text-align: center; font-size: 12px; }
 
   /* TESTIMONIAL DESIGN PREVIEW — replace sample copy with approved reviews */
   .testimonials-section { background: #fff; position: relative; overflow: hidden; }
@@ -246,6 +328,38 @@
   }
   .gallery-cta { text-align: center; }
 
+  /* APP SCREENSHOTS */
+  .app-preview-section { background: linear-gradient(180deg, #fff 0%, var(--cream) 100%); overflow: hidden; }
+  .app-preview-section .section-title p { max-width: 680px; margin: 10px auto 0; color: var(--text-muted); font-size: 15px; }
+  .app-carousel { position: relative; max-width: 1050px; margin: 0 auto; padding: 0 48px; }
+  .app-screenshot-row { display: flex; gap: 18px; padding: 8px 4px 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+  .app-screenshot-row::-webkit-scrollbar { display: none; }
+  .app-screenshot-card { flex: 0 0 158px; min-width: 0; scroll-snap-align: start; text-align: center; }
+  .app-screenshot-frame { padding: 5px; overflow: hidden; background: #171717; border: 1px solid #3b342e; border-radius: 20px; box-shadow: 0 12px 26px rgba(61,35,15,.16); transition: transform .25s ease, box-shadow .25s ease; }
+  .app-screenshot-card:hover .app-screenshot-frame { transform: translateY(-6px); box-shadow: 0 24px 46px rgba(61,35,15,.24); }
+  .app-screenshot-frame img { display: block; width: 100%; height: auto; object-fit: contain; border-radius: 15px; background: #fff; }
+  .app-screenshot-card h3 { margin-top: 11px; font-size: 13px; color: var(--dark-navy); }
+  .app-screenshot-card p { margin-top: 2px; color: var(--text-muted); font-size: 10px; line-height: 1.4; }
+  .app-screenshot-frame { cursor: zoom-in; }
+  .app-screenshot-frame:focus-visible { outline: 3px solid var(--saffron); outline-offset: 4px; }
+  .app-carousel-button, .app-viewer-button {
+    border: 0; border-radius: 50%; color: #fff; background: var(--crimson); cursor: pointer;
+    box-shadow: 0 8px 22px rgba(72,20,20,.28); display: grid; place-items: center;
+  }
+  .app-carousel-button { position: absolute; top: 40%; z-index: 2; width: 40px; height: 40px; font-size: 25px; transform: translateY(-50%); }
+  .app-carousel-button:hover, .app-viewer-button:hover { background: #a82727; }
+  .app-carousel-prev { left: 0; }
+  .app-carousel-next { right: 0; }
+  .app-viewer[hidden] { display: none; }
+  .app-viewer { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 28px 76px; background: rgba(8,7,7,.94); }
+  .app-viewer-image { display: block; max-width: min(92vw, 500px); max-height: 82vh; width: auto; height: auto; object-fit: contain; border-radius: 16px; box-shadow: 0 20px 70px rgba(0,0,0,.55); }
+  .app-viewer-caption { margin-top: 13px; color: #fff; text-align: center; font-size: 14px; font-weight: 600; }
+  .app-viewer-count { display: block; margin-top: 3px; color: rgba(255,255,255,.62); font-size: 12px; font-weight: 400; }
+  .app-viewer-button { position: absolute; width: 48px; height: 48px; font-size: 30px; }
+  .app-viewer-prev { left: 22px; top: 50%; transform: translateY(-50%); }
+  .app-viewer-next { right: 22px; top: 50%; transform: translateY(-50%); }
+  .app-viewer-close { top: 18px; right: 18px; font-size: 25px; }
+
   /* HOW IT WORKS */
   .how-section { background: var(--cream); }
   .steps-row { display: flex; align-items: flex-start; justify-content: center; gap: 0; max-width: 900px; margin: 0 auto; }
@@ -337,6 +451,24 @@
   .footer-bottom-links a:hover { color: rgba(255,255,255,.7); }
 
   /* RESPONSIVE */
+  @media (max-width: 1350px) {
+    nav { padding: 0 4%; }
+    .btn-book-nav { margin-left: auto; }
+    nav .menu-toggle { display: flex !important; align-items: center; margin-left: 12px; }
+    .nav-links {
+      display: none; position: absolute; top: 76px; left: 4%; right: 4%;
+      max-height: calc(100vh - 96px); overflow-y: auto;
+      padding: 10px; border: 1px solid var(--border); border-radius: 14px;
+      background: rgba(255,255,255,.98); box-shadow: 0 18px 45px rgba(22,18,14,.16);
+      flex-direction: column; align-items: stretch; gap: 2px;
+    }
+    .nav-links.is-open { display: flex; }
+    .nav-links li { width: 100%; }
+    .nav-links a { display: block; padding: 11px 12px; border-radius: 8px; }
+    .nav-links a:hover, .nav-links a.active { background: var(--cream); }
+    .mobile-nav-cta { display: block; }
+    .mobile-nav-cta a { background: var(--dark-navy); color: #fff; text-align: center; }
+  }
   @media (max-width: 900px) {
     .testimonials-grid { grid-template-columns: 1fr 1fr; }
     .testimonial-card:last-child { grid-column: 1 / -1; }
@@ -344,7 +476,11 @@
     .for-center-img { width: 100%; height: 220px; }
     .gallery-grid { grid-template-columns: repeat(3, 1fr); }
     .home-grid { grid-template-columns: 1fr; }
+    .cities-grid { grid-template-columns: repeat(3, 1fr); }
     .hero-qr-card { position: static; transform: none; margin-top: 30px; }
+    .app-install-callout { position: static; max-width: 290px; margin-top: 28px; transform: none; }
+    .app-install-arrow { transform: rotate(90deg); animation: pointToQrMobile 1.15s ease-in-out infinite; }
+    @keyframes pointToQrMobile { 0%, 100% { transform: rotate(90deg) translateX(0); } 50% { transform: rotate(90deg) translateX(9px); } }
     .hero { flex-direction: column; align-items: flex-start; }
     .footer-grid { grid-template-columns: 1fr 1fr; }
     .steps-row { flex-wrap: wrap; gap: 24px; }
@@ -374,6 +510,15 @@
     .nav-logo-icon { width: 38px; height: 38px; border-radius: 9px; }
     nav > .btn-book-nav { display: none; }
     .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .cities-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .city-card { padding: 16px 8px; }
+    .app-carousel { margin: 0 -5%; padding: 0 42px; }
+    .app-screenshot-card { flex-basis: 145px; }
+    .app-viewer { padding: 64px 14px 28px; }
+    .app-viewer-image { max-width: 88vw; max-height: 76vh; }
+    .app-viewer-button { width: 42px; height: 42px; }
+    .app-viewer-prev { left: 8px; }
+    .app-viewer-next { right: 8px; }
     .footer-grid { grid-template-columns: 1fr; }
     .cta-banner { text-align: center; }
     .cta-badges { justify-content: center; }
@@ -382,7 +527,7 @@
     .faq-answer { padding: 0 56px 18px 16px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .launch-ticker-track, .launch-dot { animation: none; }
+    .launch-ticker-track, .launch-dot, .app-install-arrow { animation: none; }
   }
 </style>
 </head>
@@ -394,6 +539,23 @@
   gtag('js', new Date());
 
   gtag('config', 'G-G1KQFKLF5V');
+
+  window.trackKcEvent = function(eventName, parameters = {}) {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, parameters);
+    }
+  };
+
+  document.addEventListener('click', function(event) {
+    const target = event.target.closest('[data-ga-event]');
+    if (!target) return;
+    window.trackKcEvent(target.dataset.gaEvent, {
+      location: target.dataset.gaLocation || 'website',
+      platform: target.dataset.gaPlatform || undefined,
+      link_url: target.href || undefined,
+      link_text: target.textContent.trim().replace(/\s+/g, ' ').slice(0, 100)
+    });
+  });
 </script>
 <body>
 
@@ -406,13 +568,15 @@
   <ul class="nav-links" id="primary-navigation" data-menu>
     <li><a href="#home" class="active">Home</a></li>
     <li><a href="#about">About Us</a></li>
+    <li><a href="#cities">Available Cities</a></li>
     <li><a href="#mandlies">For Mandlies</a></li>
     <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#app-preview">App Preview</a></li>
     <li><a href="#how">How It Works</a></li>
     <li><a href="#contact">Contact Us</a></li>
     <li class="mobile-nav-cta"><a href="#app-download">Book Mandli</a></li>
   </ul>
-  <button class="btn-book-nav" onclick="document.getElementById('app-download').scrollIntoView({behavior:'smooth'})">Book Mandli</button>
+  <button class="btn-book-nav" data-ga-event="book_mandli_click" data-ga-location="navigation" onclick="document.getElementById('app-download').scrollIntoView({behavior:'smooth'})">Book Mandli</button>
   <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false" data-menu-toggle>
     <span></span><span></span><span></span>
   </button>
@@ -450,11 +614,11 @@
     <h1>Divine Music.<br>Blessed Moments.<br><span>Lifelong Memories.</span></h1>
     <p>Bring the power of kirtan to your home. Book experienced kirtan mandlies for your spiritual gatherings, festivals and special occasions.</p>
     <div class="hero-btns">
-      <button class="btn-hero btn-hero-register" onclick="document.getElementById('mandlies').scrollIntoView({behavior:'smooth'})">
+      <button class="btn-hero btn-hero-register" data-ga-event="register_mandli_click" data-ga-location="hero" onclick="document.getElementById('mandlies').scrollIntoView({behavior:'smooth'})">
         <span class="btn-hero-icon">👥</span>
         <span class="btn-hero-label">Register Mandli<small>For Local Mandlies</small></span>
       </button>
-      <button class="btn-hero btn-hero-book" onclick="document.getElementById('app-download').scrollIntoView({behavior:'smooth'})">
+      <button class="btn-hero btn-hero-book" data-ga-event="book_mandli_click" data-ga-location="hero" onclick="document.getElementById('app-download').scrollIntoView({behavior:'smooth'})">
         <span class="btn-hero-icon">🎵</span>
         <span class="btn-hero-label">Book Mandli<small>For Devotees</small></span>
       </button>
@@ -469,12 +633,18 @@
     ║    height:130px;border-radius:8px;" alt="App QR">      ║
     ╚══════════════════════════════════════════════════════════╝
   -->
+  <div class="app-install-callout" aria-label="Install the app to book or register a Mandli">
+    <span><strong>Book or Register your Mandli</strong><br>Install the Kirtan Connect app</span>
+    <span class="app-install-arrow" aria-hidden="true">&#10132;</span>
+  </div>
   <div class="hero-qr-card" id="app-download">
     <h4>Book Mandli on<br>Our Android App</h4>
     <p>Scan to Download</p>
-    <img class="app-qr-image" src="images/google-play-qr.png" alt="Scan to download Kirtan Connect from Google Play" width="130" height="130">
+    <a href="https://play.google.com/store/apps/details?id=com.kirtanconnect.app" target="_blank" rel="noopener noreferrer" data-ga-event="qr_code_click" data-ga-location="hero" aria-label="Open Kirtan Connect on Google Play">
+      <img class="app-qr-image" src="images/google-play-qr.png" alt="Scan to download Kirtan Connect from Google Play" width="130" height="130">
+    </a>
     <small class="testing-note">Available now on Google Play</small>
-    <a href="https://play.google.com/store/apps/details?id=com.kirtanconnect.app" class="btn-google-play" target="_blank" rel="noopener noreferrer">
+    <a href="https://play.google.com/store/apps/details?id=com.kirtanconnect.app" class="btn-google-play" target="_blank" rel="noopener noreferrer" data-ga-event="play_store_click" data-ga-location="hero">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M3.18 23.76a2 2 0 0 0 2.22-.09l11.69-6.74-2.55-2.55-11.36 9.38zM.24 1.63a2 2 0 0 0-.24.92v18.9c0 .33.08.64.24.91l.1.1 10.58-10.58v-.25L.34 1.53l-.1.1zM20.77 10.23l-2.98-1.72-2.85 2.85 2.85 2.85 3-1.73c.86-.5.86-1.75-.02-2.25zM3.18.24l11.37 11.37-2.55 2.55L3.18.33a2 2 0 0 1 0-.09z"/></svg>
       GET IT ON Google Play
     </a>
@@ -513,6 +683,23 @@
 
 <!-- ───── FOR MANDLIES / DEVOTEES ───── -->
 <!-- Testimonial layout preview. Replace with consented, genuine reviews after launch. -->
+<section class="cities-section" id="cities" aria-labelledby="cities-title">
+  <div class="section-title">
+    <h2 id="cities-title">Available Across Rajasthan</h2>
+    <div class="divider-icon" aria-hidden="true">⌖</div>
+    <p>Find and connect with Kirtan Mandlis currently serving these cities through the Kirtan Connect app.</p>
+  </div>
+  <div class="cities-grid">
+    <article class="city-card"><span class="city-card-icon" aria-hidden="true">●</span><h3>Jaipur</h3></article>
+    <article class="city-card"><span class="city-card-icon" aria-hidden="true">●</span><h3>Udaipur</h3></article>
+    <article class="city-card"><span class="city-card-icon" aria-hidden="true">●</span><h3>Ajmer</h3></article>
+    <article class="city-card"><span class="city-card-icon" aria-hidden="true">●</span><h3>Sri Ganganagar</h3></article>
+    <article class="city-card"><span class="city-card-icon" aria-hidden="true">●</span><h3>Bikaner</h3></article>
+    <article class="city-card"><span class="city-card-icon" aria-hidden="true">●</span><h3>Jodhpur</h3></article>
+  </div>
+  <p class="cities-note">More cities will be added as the Kirtan Connect community grows.</p>
+</section>
+
 <section class="testimonials-section" aria-labelledby="community-voices-title">
   <div class="section-title">
     <h2 id="community-voices-title">Voices of Our Community</h2>
@@ -590,7 +777,7 @@
         <li>Book easily on our app</li>
         <li>Enjoy blissful kirtan</li>
       </ul>
-      <button class="btn-crimson" onclick="document.getElementById('app-download').scrollIntoView({behavior:'smooth'})">Book Mandli Now</button>
+      <button class="btn-crimson" data-ga-event="book_mandli_click" data-ga-location="mandli_section" onclick="document.getElementById('app-download').scrollIntoView({behavior:'smooth'})">Book Mandli Now</button>
       <p style="font-size:12px;color:var(--text-muted);margin-top:8px;">Scan QR in the header</p>
     </div>
   </div>
@@ -718,6 +905,71 @@
 </section>
 
 <!-- ───── HOW IT WORKS ───── -->
+<!-- APP SCREENSHOTS -->
+<section class="app-preview-section" id="app-preview" aria-labelledby="app-preview-title">
+  <div class="section-title">
+    <h2 id="app-preview-title">See Kirtan Connect in Action</h2>
+    <div class="divider-icon" aria-hidden="true">📱</div>
+    <p>Discover devotional experiences, nearby events and trusted Mandlis—all from one simple app.</p>
+  </div>
+  <div class="app-carousel">
+    <button class="app-carousel-button app-carousel-prev" type="button" aria-label="Show previous screenshots">&#8249;</button>
+    <div class="app-screenshot-row" aria-label="Kirtan Connect app screenshots">
+    <article class="app-screenshot-card">
+      <div class="app-screenshot-frame"><img src="images/app-screenshots/customer-home.jpg" alt="Kirtan Connect customer home screen" width="1080" height="2400" loading="lazy"></div>
+      <h3>Devotional Home</h3><p>Darshan, Panchang and local programs</p>
+    </article>
+    <article class="app-screenshot-card">
+      <div class="app-screenshot-frame"><img src="images/app-screenshots/mandli-discovery.jpg" alt="Search for trusted Mandlis by location, date and service" width="1080" height="2400" loading="lazy"></div>
+      <h3>Discover Mandlis</h3><p>Search by location, date and service</p>
+    </article>
+    <article class="app-screenshot-card">
+      <div class="app-screenshot-frame"><img src="images/app-screenshots/public-mandli-profile.jpg" alt="Public Mandli profile with photos and booking option" width="1080" height="2400" loading="lazy"></div>
+      <h3>Explore Profiles</h3><p>View Mandli services and devotional moments</p>
+    </article>
+    <article class="app-screenshot-card">
+      <div class="app-screenshot-frame"><img src="images/app-screenshots/request-booking.png" alt="Request a Mandli booking with contact number partially masked" width="843" height="1872" loading="lazy"></div>
+      <h3>Request a Booking</h3><p>Share your event details with a Mandli</p>
+    </article>
+    <article class="app-screenshot-card">
+      <div class="app-screenshot-frame"><img src="images/app-screenshots/nearby-events.jpg" alt="Nearby public Kirtan events screen" width="1080" height="2400" loading="lazy"></div>
+      <h3>Nearby Events</h3><p>Find public devotional events in your city</p>
+    </article>
+    <article class="app-screenshot-card">
+      <div class="app-screenshot-frame"><img src="images/app-screenshots/customer-bookings.png" alt="Customer upcoming bookings screen with contact number partially masked" width="843" height="1872" loading="lazy"></div>
+      <h3>Manage Bookings</h3><p>Keep event details organised in one place</p>
+    </article>
+    <article class="app-screenshot-card">
+      <div class="app-screenshot-frame"><img src="images/app-screenshots/community-following.jpg" alt="Kirtan Connect community following feed" width="1080" height="2400" loading="lazy"></div>
+      <h3>Stay Connected</h3><p>Follow updates from the devotional community</p>
+    </article>
+    <article class="app-screenshot-card">
+      <div class="app-screenshot-frame"><img src="images/app-screenshots/customer-profile.png" alt="Customer profile screen with contact number partially masked" width="843" height="1872" loading="lazy"></div>
+      <h3>Your Profile</h3><p>Personalise your Kirtan Connect experience</p>
+    </article>
+    <article class="app-screenshot-card">
+      <div class="app-screenshot-frame"><img src="images/app-screenshots/mandli-dashboard.jpg" alt="Kirtan Connect Mandli dashboard" width="1080" height="2400" loading="lazy"></div>
+      <h3>Mandli Dashboard</h3><p>Bookings, events and availability at a glance</p>
+    </article>
+    <article class="app-screenshot-card">
+      <div class="app-screenshot-frame"><img src="images/app-screenshots/mandli-profile.jpg" alt="Verified Mandli profile management screen" width="1080" height="2400" loading="lazy"></div>
+      <h3>Mandli Profile</h3><p>Showcase services, photos and availability</p>
+    </article>
+    </div>
+    <button class="app-carousel-button app-carousel-next" type="button" aria-label="Show next screenshots">&#8250;</button>
+  </div>
+</section>
+
+<div class="app-viewer" role="dialog" aria-modal="true" aria-label="App screenshot viewer" hidden>
+  <button class="app-viewer-button app-viewer-close" type="button" aria-label="Close full-screen screenshot">&times;</button>
+  <button class="app-viewer-button app-viewer-prev" type="button" aria-label="View previous screenshot">&#8249;</button>
+  <figure>
+    <img class="app-viewer-image" src="" alt="">
+    <figcaption class="app-viewer-caption"></figcaption>
+  </figure>
+  <button class="app-viewer-button app-viewer-next" type="button" aria-label="View next screenshot">&#8250;</button>
+</div>
+
 <section class="how-section" id="how">
   <div class="section-title">
     <h2>How Kirtan Connect Works</h2>
@@ -796,7 +1048,7 @@
   <div>
     <h2>Make Your Occasion Divine</h2>
     <p>Whether it's a birthday, griha pravesh, anniversary, or any auspicious occasion – let the holy name fill your home with peace and joy.</p>
-    <button class="btn-primary" onclick="document.getElementById('app-download').scrollIntoView({behavior:'smooth'})">Book a Kirtan Mandli Now</button>
+    <button class="btn-primary" data-ga-event="book_mandli_click" data-ga-location="faq_cta" onclick="document.getElementById('app-download').scrollIntoView({behavior:'smooth'})">Book a Kirtan Mandli Now</button>
   </div>
   <div class="cta-badges">
     <div class="cta-badge"><span class="icon">✅</span><p>Trusted &amp; Verified<br>Mandlies</p></div>
@@ -814,12 +1066,12 @@
         <span class="nav-logo-text">Kirtan Connect</span>
       </div>
       <p>Connecting devotees and kirtan mandlies to spread the holy name and devotion through music.</p>
-      <a class="footer-email" href="mailto:connectbykirtan@gmail.com" aria-label="Email Kirtan Connect">
+      <a class="footer-email" href="mailto:connectbykirtan@gmail.com" aria-label="Email Kirtan Connect" data-ga-event="support_email_click" data-ga-location="footer">
         <span aria-hidden="true">✉</span> connectbykirtan@gmail.com
       </a>
       <div class="social-links">
-        <a class="social-link" href="https://www.facebook.com/profile.php?id=61592043054084" target="_blank" rel="noopener noreferrer" aria-label="Kirtan Connect on Facebook">f</a>
-        <a class="social-link" href="https://www.instagram.com/kirtanconnect/" target="_blank" rel="noopener noreferrer" aria-label="Kirtan Connect on Instagram">
+        <a class="social-link" href="https://www.facebook.com/profile.php?id=61592043054084" target="_blank" rel="noopener noreferrer" aria-label="Kirtan Connect on Facebook" data-ga-event="social_click" data-ga-platform="facebook">f</a>
+        <a class="social-link" href="https://www.instagram.com/kirtanconnect/" target="_blank" rel="noopener noreferrer" aria-label="Kirtan Connect on Instagram" data-ga-event="social_click" data-ga-platform="instagram">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <rect x="3" y="3" width="18" height="18" rx="5"></rect>
             <circle cx="12" cy="12" r="4"></circle>
@@ -859,7 +1111,7 @@
       <h4>Download Our App</h4>
       <p>Available now on Android<br>Scan to open Google Play</p>
       <img class="footer-qr-image" src="images/google-play-qr.png" alt="Scan to download Kirtan Connect from Google Play" width="100" height="100" loading="lazy">
-      <a href="https://play.google.com/store/apps/details?id=com.kirtanconnect.app" class="btn-google-play" style="font-size:11px;padding:8px 12px;" target="_blank" rel="noopener noreferrer">
+      <a href="https://play.google.com/store/apps/details?id=com.kirtanconnect.app" class="btn-google-play" style="font-size:11px;padding:8px 12px;" target="_blank" rel="noopener noreferrer" data-ga-event="play_store_click" data-ga-location="footer">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M3.18 23.76a2 2 0 0 0 2.22-.09l11.69-6.74-2.55-2.55-11.36 9.38zM.24 1.63a2 2 0 0 0-.24.92v18.9c0 .33.08.64.24.91l.1.1 10.58-10.58v-.25L.34 1.53l-.1.1zM20.77 10.23l-2.98-1.72-2.85 2.85 2.85 2.85 3-1.73c.86-.5.86-1.75-.02-2.25zM3.18.24l11.37 11.37-2.55 2.55L3.18.33a2 2 0 0 1 0-.09z"/></svg>
         GET IT ON Google Play
       </a>
@@ -873,6 +1125,94 @@
     </div>
   </div>
 </footer>
+
+<script>
+  (() => {
+    const row = document.querySelector('.app-screenshot-row');
+    const cards = [...document.querySelectorAll('.app-screenshot-card')];
+    const viewer = document.querySelector('.app-viewer');
+    const viewerImage = viewer?.querySelector('.app-viewer-image');
+    const viewerCaption = viewer?.querySelector('.app-viewer-caption');
+    if (!row || !viewer || !viewerImage || !viewerCaption || !cards.length) return;
+
+    let activeIndex = 0;
+    let touchStartX = 0;
+    let previousFocus = null;
+
+    function scrollCarousel(direction) {
+      const cardWidth = cards[0].getBoundingClientRect().width + 18;
+      row.scrollBy({ left: direction * cardWidth * 2, behavior: 'smooth' });
+    }
+
+    function showImage(index) {
+      activeIndex = (index + cards.length) % cards.length;
+      const card = cards[activeIndex];
+      const image = card.querySelector('img');
+      const title = card.querySelector('h3')?.textContent || image.alt;
+      viewerImage.src = image.currentSrc || image.src;
+      viewerImage.alt = image.alt;
+      viewerCaption.innerHTML = `${title}<span class="app-viewer-count">${activeIndex + 1} of ${cards.length}</span>`;
+    }
+
+    function openViewer(index) {
+      previousFocus = document.activeElement;
+      showImage(index);
+      window.trackKcEvent?.('app_screenshot_open', {
+        screenshot_name: cards[index].querySelector('h3')?.textContent || `Screenshot ${index + 1}`
+      });
+      viewer.hidden = false;
+      document.body.style.overflow = 'hidden';
+      viewer.querySelector('.app-viewer-close').focus();
+    }
+
+    function closeViewer() {
+      viewer.hidden = true;
+      viewerImage.src = '';
+      document.body.style.overflow = '';
+      previousFocus?.focus();
+    }
+
+    document.querySelector('.app-carousel-prev')?.addEventListener('click', () => scrollCarousel(-1));
+    document.querySelector('.app-carousel-next')?.addEventListener('click', () => scrollCarousel(1));
+    viewer.querySelector('.app-viewer-prev').addEventListener('click', () => {
+      showImage(activeIndex - 1);
+      window.trackKcEvent?.('app_screenshot_navigate', { direction: 'previous' });
+    });
+    viewer.querySelector('.app-viewer-next').addEventListener('click', () => {
+      showImage(activeIndex + 1);
+      window.trackKcEvent?.('app_screenshot_navigate', { direction: 'next' });
+    });
+    viewer.querySelector('.app-viewer-close').addEventListener('click', closeViewer);
+
+    cards.forEach((card, index) => {
+      const frame = card.querySelector('.app-screenshot-frame');
+      frame.tabIndex = 0;
+      frame.setAttribute('role', 'button');
+      frame.setAttribute('aria-label', `Open ${card.querySelector('h3')?.textContent || 'app screenshot'} in full screen`);
+      frame.addEventListener('click', () => openViewer(index));
+      frame.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openViewer(index);
+        }
+      });
+    });
+
+    viewer.addEventListener('click', event => { if (event.target === viewer) closeViewer(); });
+    viewer.addEventListener('touchstart', event => { touchStartX = event.changedTouches[0].clientX; }, { passive: true });
+    viewer.addEventListener('touchend', event => {
+      const distance = event.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(distance) > 50) showImage(activeIndex + (distance < 0 ? 1 : -1));
+    }, { passive: true });
+
+    document.addEventListener('keydown', event => {
+      if (viewer.hidden) return;
+      if (event.key === 'Escape') closeViewer();
+      if (event.key === 'ArrowLeft') showImage(activeIndex - 1);
+      if (event.key === 'ArrowRight') showImage(activeIndex + 1);
+    });
+  })();
+</script>
 
 <script>
   (() => {
