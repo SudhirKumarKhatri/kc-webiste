@@ -58,6 +58,9 @@
     .press-button.secondary { background: #1A1F3A; }
     .press-assets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .press-asset { display: block; padding: 16px; color: #8B1A1A; background: #fff8ed; border: 1px solid #ead8bd; border-radius: 12px; text-decoration: none; font-weight: 700; }
+    .press-contact-strip { display: flex; align-items: center; gap: 10px 18px; flex-wrap: wrap; margin-top: 22px; }
+    .press-contact-strip a { display: inline-flex; align-items: center; gap: 7px; padding: 9px 13px; color: #fff; background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.34); border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 700; }
+    .press-contact-strip a:hover { background: rgba(255,255,255,.22); }
     @media (max-width: 700px) { .press-facts, .press-assets { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -85,6 +88,10 @@
       <p class="legal-eyebrow">Press Release · 20 August 2026</p>
       <h1>Kirtan Connect Launches on Google Play</h1>
       <p>Helping devotees discover local Kirtan Mandlis, request bookings and find public devotional events across Rajasthan.</p>
+      <div class="press-contact-strip" aria-label="Kirtan Connect press contacts">
+        <a href="mailto:connectbykirtan@gmail.com" aria-label="Email Kirtan Connect">Email: connectbykirtan@gmail.com</a>
+        <a href="https://wa.me/917728871277" target="_blank" rel="noopener noreferrer" aria-label="Contact Kirtan Connect on WhatsApp">WhatsApp: +91 7728871277</a>
+      </div>
     </div>
   </header>
 

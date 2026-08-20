@@ -19,7 +19,20 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     menu.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => setOpen(false));
+      link.addEventListener('click', (event) => {
+        setOpen(false);
+
+        const destination = new URL(link.href, window.location.href);
+        if (!destination.hash) return;
+
+        const targetId = decodeURIComponent(destination.hash.slice(1));
+        const target = document.getElementById(targetId);
+        if (!target) return;
+
+        event.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        window.history.pushState(null, '', destination.hash);
+      });
     });
 
     document.addEventListener('click', (event) => {
@@ -34,7 +47,19 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 900) setOpen(false);
+      if (window.innerWidth > 1350) setOpen(false);
     });
   });
+
+  // When arriving from Press, Privacy, or Terms, apply the homepage section
+  // after layout is ready instead of relying only on the browser's initial jump.
+  if (window.location.hash) {
+    const targetId = decodeURIComponent(window.location.hash.slice(1));
+    const target = document.getElementById(targetId);
+    if (target) {
+      window.requestAnimationFrame(() => {
+        target.scrollIntoView({ behavior: 'auto', block: 'start' });
+      });
+    }
+  }
 });
