@@ -183,15 +183,38 @@
   .testing-note { display: block; margin: -6px 0 10px; color: #8B5A16; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
   .app-install-callout {
     position: absolute; right: calc(5% + 230px); top: 50%; z-index: 4;
-    display: flex; align-items: center; gap: 12px; max-width: 250px;
-    padding: 13px 16px; color: #fff; background: rgba(89,22,21,.9);
-    border: 1px solid rgba(255,221,151,.55); border-radius: 14px;
-    box-shadow: 0 10px 28px rgba(0,0,0,.3); transform: translateY(-50%);
-    font-size: 13px; font-weight: 700; line-height: 1.4; backdrop-filter: blur(6px);
+    display: flex; align-items: center; gap: 14px; max-width: 262px;
+    padding: 15px 18px 15px 20px; color: #fff; text-decoration: none; overflow: hidden;
+    border: 1.5px solid transparent; border-radius: 16px; transform: translateY(-50%);
+    background:
+      linear-gradient(135deg, rgba(112,26,24,.96), rgba(46,10,14,.97)) padding-box,
+      linear-gradient(135deg, #ffe9a8, #f0a832 45%, #ffd56f) border-box;
+    box-shadow: 0 14px 34px rgba(0,0,0,.38), 0 0 0 4px rgba(240,168,50,.14), 0 0 26px rgba(240,168,50,.28);
+    backdrop-filter: blur(6px); transition: box-shadow .25s, transform .25s;
   }
-  .app-install-callout strong { color: #ffd989; }
-  .app-install-arrow { display: inline-block; flex: 0 0 auto; color: #ffd56f; font-size: 34px; line-height: 1; animation: pointToQr 1.15s ease-in-out infinite; }
-  @keyframes pointToQr { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(9px); } }
+  .app-install-callout:hover { transform: translateY(-50%) scale(1.03); box-shadow: 0 16px 38px rgba(0,0,0,.42), 0 0 0 5px rgba(240,168,50,.22), 0 0 34px rgba(240,168,50,.45); }
+  .app-install-callout::after {
+    content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
+    background: linear-gradient(100deg, transparent, rgba(255,233,168,.28), transparent);
+    transform: skewX(-20deg); animation: calloutShine 3.6s ease-in-out infinite; pointer-events: none;
+  }
+  @keyframes calloutShine { 0%, 55% { left: -60%; } 100% { left: 140%; } }
+  .app-install-text { display: flex; flex-direction: column; gap: 3px; position: relative; z-index: 1; }
+  .app-install-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,233,168,.85); }
+  .app-install-title {
+    font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; line-height: 1.15; white-space: nowrap;
+    color: #ffd56f; background: linear-gradient(90deg, #fff1c2, #f0a832 55%, #ffd56f);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .app-install-sub { font-size: 13px; font-weight: 500; line-height: 1.35; color: rgba(255,255,255,.88); }
+  .app-install-arrow {
+    position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center;
+    flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%; line-height: 1;
+    color: #3a0d0d; font-size: 20px; background: linear-gradient(135deg, #ffe9a8, #f0a832);
+    box-shadow: 0 0 0 0 rgba(255,213,111,.6); animation: pointToQr 1.15s ease-in-out infinite, arrowGlow 2s ease-out infinite;
+  }
+  @keyframes pointToQr { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(7px); } }
+  @keyframes arrowGlow { 0% { box-shadow: 0 0 0 0 rgba(255,213,111,.55); } 70%, 100% { box-shadow: 0 0 0 11px rgba(255,213,111,0); } }
   .btn-google-play {
     display: inline-flex; align-items: center; gap: 8px;
     background: #000; color: #fff; border-radius: 7px;
@@ -479,8 +502,8 @@
     .home-grid { grid-template-columns: 1fr; }
     .cities-grid { grid-template-columns: repeat(3, 1fr); }
     .hero-qr-card { position: static; transform: none; margin-top: 30px; }
-    .app-install-callout { position: static; max-width: 290px; margin-top: 28px; transform: none; }
-    .app-install-arrow { transform: rotate(90deg); animation: pointToQrMobile 1.15s ease-in-out infinite; }
+    .app-install-callout, .app-install-callout:hover { position: static; max-width: 300px; margin-top: 28px; transform: none; }
+    .app-install-arrow { transform: rotate(90deg); animation: pointToQrMobile 1.15s ease-in-out infinite, arrowGlow 2s ease-out infinite; }
     @keyframes pointToQrMobile { 0%, 100% { transform: rotate(90deg) translateX(0); } 50% { transform: rotate(90deg) translateX(9px); } }
     .hero { flex-direction: column; align-items: flex-start; }
     .footer-grid { grid-template-columns: 1fr 1fr; }
@@ -528,7 +551,7 @@
     .faq-answer { padding: 0 56px 18px 16px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .launch-ticker-track, .launch-dot, .app-install-arrow { animation: none; }
+    .launch-ticker-track, .launch-dot, .app-install-arrow, .app-install-callout::after { animation: none; }
   }
 </style>
 </head>
@@ -574,6 +597,7 @@
     <li><a href="#gallery">Gallery</a></li>
     <li><a href="#app-preview">App Preview</a></li>
     <li><a href="#how">How It Works</a></li>
+    <li><a href="/blog/">Blog</a></li>
     <li><a href="press-release.html">Press</a></li>
     <li><a href="#contact">Contact Us</a></li>
     <li class="mobile-nav-cta"><a href="#app-download">Book Mandli</a></li>
@@ -635,10 +659,14 @@
     ║    height:130px;border-radius:8px;" alt="App QR">      ║
     ╚══════════════════════════════════════════════════════════╝
   -->
-  <div class="app-install-callout" aria-label="Install the app to book or register a Mandli">
-    <span><strong>Book or Register your Mandli</strong><br>Install the Kirtan Connect app</span>
+  <a class="app-install-callout" href="https://play.google.com/store/apps/details?id=com.kirtanconnect.app" target="_blank" rel="noopener noreferrer" data-ga-event="play_store_click" data-ga-location="hero_callout" aria-label="Download the Kirtan Connect app on Google Play">
+    <span class="app-install-text">
+      <span class="app-install-eyebrow">&#10022; Available now</span>
+      <span class="app-install-title">Download the app</span>
+      <span class="app-install-sub">Install the Kirtan Connect app</span>
+    </span>
     <span class="app-install-arrow" aria-hidden="true">&#10132;</span>
-  </div>
+  </a>
   <div class="hero-qr-card" id="app-download">
     <h4>Book Mandli on<br>Our Android App</h4>
     <p>Scan to Download</p>
@@ -1094,6 +1122,7 @@
         <li><a href="#gallery">Gallery</a></li>
         <li><a href="#how">How It Works</a></li>
         <li><a href="#contact">Contact Us</a></li>
+        <li><a href="/blog/">Blog</a></li>
         <li><a href="press-release.html">Press</a></li>
       </ul>
     </div>
