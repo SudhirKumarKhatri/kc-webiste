@@ -1,0 +1,41 @@
+# Decap CMS config — edit REPO below, nothing else is required.
+backend:
+  name: github
+  repo: SudhirKumarKhatri/kc-webiste
+  branch: main                                # change to master if your repo uses master
+  base_url: https://api.netlify.com           # uses Netlify as the GitHub login provider
+  auth_endpoint: auth
+
+site_url: https://kirtanconnect.in
+display_url: https://kirtanconnect.in/blog/
+media_folder: images/blog        # where uploaded images are saved in the repo
+public_folder: /images/blog      # how images are referenced on the site
+
+collections:
+  - name: blog
+    label: Blog Posts
+    label_singular: Blog Post
+    folder: content/blog
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{fields.slug}}"
+    summary: "{{title}} — {{date}}"
+    sortable_fields: ["date", "title"]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - label: URL slug
+        name: slug
+        widget: string
+        pattern: ["^[a-z0-9\u0900-\u097f]+(-[a-z0-9\u0900-\u097f]+)*$", "Use lowercase letters, numbers and hyphens only, e.g. kirtan-mandli-in-jaipur"]
+        hint: "Becomes the page address: kirtanconnect.in/blog/your-slug/ (use English words, no spaces)"
+      - { label: Publish Date, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - label: Short description (for Google & social sharing)
+        name: description
+        widget: text
+        hint: "1–2 sentences, around 150 characters"
+      - { label: Cover Image, name: image, widget: image, required: false, hint: "Recommended 1200×675 (16:9). If empty, the site's default image is used." }
+      - { label: Author, name: author, widget: string, default: "Kirtan Connect" }
+      - { label: Language, name: lang, widget: select, options: [{ label: English, value: en }, { label: हिन्दी (Hindi), value: hi }], default: en }
+      - { label: Draft (hide from website), name: draft, widget: boolean, default: false }
+      - { label: Article, name: body, widget: markdown }

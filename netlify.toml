@@ -1,0 +1,13 @@
+[build]
+  command = "npm install && node build.js"
+  publish = "."
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Admin panel should never be cached or indexed
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    Cache-Control = "no-cache"
