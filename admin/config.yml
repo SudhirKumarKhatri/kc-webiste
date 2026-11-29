@@ -2,7 +2,7 @@
 backend:
   name: github
   repo: SudhirKumarKhatri/kc-webiste
-  branch: main                                # change to master if your repo uses master
+  branch: master                                # change to master if your repo uses master
   base_url: https://api.netlify.com           # uses Netlify as the GitHub login provider
   auth_endpoint: auth
 
