@@ -3,7 +3,7 @@ title: Book Kirtan Mandli in Jaipur – Bhajan & Jagran Groups
 slug: book-kirtan-mandli-in-jaipur
 date: 2026-12-05
 description: Book Kirtan Mandli in Jaipur – Bhajan & Jagran Groups
-image: /images/blog/kirtan-mandli-in-jaipur.jpg
+image: /images/blog/kirtan-mandli-in-jaipur.png
 author: Kirtan Connect
 lang: en
 draft: false
