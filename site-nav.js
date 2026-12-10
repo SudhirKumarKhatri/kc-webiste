@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 1350) setOpen(false);
+      if (window.innerWidth > 1800) setOpen(false);
     });
   });
 

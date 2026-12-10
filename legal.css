@@ -353,7 +353,7 @@ footer { background: #0f1326; padding: 56px 5% 28px; }
 .footer-bottom-links { display: flex; gap: 20px; }
 .footer-bottom a:hover { color: rgba(255,255,255,.75); }
 
-@media (max-width: 1350px) {
+@media (max-width: 1800px) {
   nav { padding: 0 4%; }
   .btn-book-nav { margin-left: auto; }
   nav .menu-toggle { display: flex !important; align-items: center; margin-left: 12px; }
