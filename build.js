@@ -247,9 +247,11 @@ function postPage(p, posts) {
     `<main>
 <article class="post-wrap">
   <div class="crumbs"><a href="/blog/">← All articles</a></div>
-  <h1>${esc(p.title)}</h1>
-  <div class="post-meta">${esc(p.author)} · ${pretty(p.date, p.lang)} · ${p.minutes} min read</div>
-  <img class="post-cover" src="${esc(p.image)}" alt="${esc(p.title)}" width="1200" height="675">
+  <header class="post-header">
+    <h1>${esc(p.title)}</h1>
+    <div class="post-meta">${esc(p.author)} · ${pretty(p.date, p.lang)} · ${p.minutes} min read</div>
+    <img class="post-cover" src="${esc(p.image)}" alt="${esc(p.title)}" width="640" height="360">
+  </header>
   <div class="post-content">
 ${p.html}
   </div>
