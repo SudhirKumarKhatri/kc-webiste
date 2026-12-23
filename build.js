@@ -80,8 +80,8 @@ const nav = `<nav data-site-nav>
     <li><a href="/blog/" class="active">Blog</a></li>
     <li><a href="/press-release.html">Press</a></li>
     <li><a href="/#contact">Contact Us</a></li>
-    <li><a href="https://kirtan-admin-dashboard.vercel.app/mandli-registration">Register your Mandli</a></li>
-    <li><a href="https://kirtan-admin-dashboard.vercel.app/mandli/login">Mandli login</a></li>
+    <li><a href="https://dashboard.kirtanconnect.in/mandli-registration">Register your Mandli</a></li>
+    <li><a href="https://dashboard.kirtanconnect.in/mandli/login">Mandli login</a></li>
     <li class="mobile-nav-cta"><a href="/#app-download">Book Mandli</a></li>
   </ul>
   <button class="btn-book-nav" onclick="location.href='/#app-download'">Book Mandli</button>
@@ -119,8 +119,8 @@ const footer = `<footer>
         <li><a href="/blog/">Blog</a></li>
         <li><a href="/#contact">Contact Us</a></li>
         <li><a href="/press-release.html">Press</a></li>
-        <li><a href="https://kirtan-admin-dashboard.vercel.app/mandli-registration">Register your Mandli</a></li>
-        <li><a href="https://kirtan-admin-dashboard.vercel.app/mandli/login">Mandli login</a></li>
+        <li><a href="https://dashboard.kirtanconnect.in/mandli-registration">Register your Mandli</a></li>
+        <li><a href="https://dashboard.kirtanconnect.in/mandli/login">Mandli login</a></li>
       </ul>
     </div>
     <div class="footer-qr">
