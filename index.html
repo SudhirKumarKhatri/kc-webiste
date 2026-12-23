@@ -106,7 +106,7 @@
     display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
     min-height: 40px; margin-left: 24px; white-space: nowrap;
     background: var(--dark-navy); color: #fff; border: none; border-radius: 6px;
-    padding: 10px 22px; font-size: 14px; font-weight: 600; cursor: pointer; transition: background .2s;
+    padding: 10px 22px; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; transition: background .2s;
   }
   .btn-book-nav:hover { background: #2a3060; }
 
@@ -181,40 +181,7 @@
     border: 1px solid #e5e5e5; border-radius: 8px;
   }
   .testing-note { display: block; margin: -6px 0 10px; color: #8B5A16; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
-  .app-install-callout {
-    position: absolute; right: calc(5% + 230px); top: 50%; z-index: 4;
-    display: flex; align-items: center; gap: 14px; max-width: 262px;
-    padding: 15px 18px 15px 20px; color: #fff; text-decoration: none; overflow: hidden;
-    border: 1.5px solid transparent; border-radius: 16px; transform: translateY(-50%);
-    background:
-      linear-gradient(135deg, rgba(112,26,24,.96), rgba(46,10,14,.97)) padding-box,
-      linear-gradient(135deg, #ffe9a8, #f0a832 45%, #ffd56f) border-box;
-    box-shadow: 0 14px 34px rgba(0,0,0,.38), 0 0 0 4px rgba(240,168,50,.14), 0 0 26px rgba(240,168,50,.28);
-    backdrop-filter: blur(6px); transition: box-shadow .25s, transform .25s;
-  }
-  .app-install-callout:hover { transform: translateY(-50%) scale(1.03); box-shadow: 0 16px 38px rgba(0,0,0,.42), 0 0 0 5px rgba(240,168,50,.22), 0 0 34px rgba(240,168,50,.45); }
-  .app-install-callout::after {
-    content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
-    background: linear-gradient(100deg, transparent, rgba(255,233,168,.28), transparent);
-    transform: skewX(-20deg); animation: calloutShine 3.6s ease-in-out infinite; pointer-events: none;
-  }
-  @keyframes calloutShine { 0%, 55% { left: -60%; } 100% { left: 140%; } }
-  .app-install-text { display: flex; flex-direction: column; gap: 3px; position: relative; z-index: 1; }
-  .app-install-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,233,168,.85); }
-  .app-install-title {
-    font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; line-height: 1.15; white-space: nowrap;
-    color: #ffd56f; background: linear-gradient(90deg, #fff1c2, #f0a832 55%, #ffd56f);
-    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .app-install-sub { font-size: 13px; font-weight: 500; line-height: 1.35; color: rgba(255,255,255,.88); }
-  .app-install-arrow {
-    position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center;
-    flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%; line-height: 1;
-    color: #3a0d0d; font-size: 20px; background: linear-gradient(135deg, #ffe9a8, #f0a832);
-    box-shadow: 0 0 0 0 rgba(255,213,111,.6); animation: pointToQr 1.15s ease-in-out infinite, arrowGlow 2s ease-out infinite;
-  }
-  @keyframes pointToQr { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(7px); } }
-  @keyframes arrowGlow { 0% { box-shadow: 0 0 0 0 rgba(255,213,111,.55); } 70%, 100% { box-shadow: 0 0 0 11px rgba(255,213,111,0); } }
+  .hero-hindi-note { margin: 14px 0 0; color: rgba(255,255,255,.82); font-size: 14px; }
   .btn-google-play {
     display: inline-flex; align-items: center; gap: 8px;
     background: #000; color: #fff; border-radius: 7px;
@@ -250,24 +217,16 @@
   .city-card h3 { font: 700 17px 'Playfair Display', serif; }
   .cities-note { position: relative; margin-top: 24px; color: rgba(255,255,255,.72); text-align: center; font-size: 12px; }
 
-  /* TESTIMONIAL DESIGN PREVIEW — replace sample copy with approved reviews */
-  .testimonials-section { background: #fff; position: relative; overflow: hidden; }
-  .testimonials-section::before { content: '“'; position: absolute; right: 4%; top: 12px; color: rgba(212,135,26,.08); font: 700 220px/1 'Playfair Display', serif; }
-  .testimonials-intro { max-width: 650px; margin: 10px auto 0; color: var(--text-muted); font-size: 14px; }
-  .sample-content-note { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; padding: 6px 12px; color: #7b5014; background: #fff3d8; border: 1px solid #efd59d; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .03em; }
-  .testimonials-grid { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; max-width: 1100px; margin: 0 auto; }
-  .testimonial-card { position: relative; display: flex; flex-direction: column; min-height: 265px; padding: 26px; background: linear-gradient(145deg, #fff 0%, #fffaf3 100%); border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 14px 38px rgba(71,42,18,.09); transition: transform .25s ease, box-shadow .25s ease; }
-  .testimonial-card:hover { transform: translateY(-5px); box-shadow: 0 20px 45px rgba(71,42,18,.14); }
-  .testimonial-quote { color: var(--crimson); font: 700 38px/1 'Playfair Display', serif; opacity: .72; }
-  .testimonial-copy { flex: 1; margin: 8px 0 22px; color: #3d342d; font: 500 15px/1.75 'Playfair Display', serif; }
-  .testimonial-stars { color: #e9a21b; font-size: 14px; letter-spacing: 2px; margin-bottom: 16px; }
-  .testimonial-person { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid #eee2d3; }
-  .testimonial-avatar { width: 46px; height: 46px; display: grid; place-items: center; flex: 0 0 auto; color: #fff; background: linear-gradient(145deg, var(--crimson), var(--saffron)); border: 3px solid #fff; border-radius: 50%; box-shadow: 0 4px 14px rgba(139,26,26,.24); font: 700 17px 'Playfair Display', serif; }
-  .testimonial-person strong { display: block; font-size: 14px; }
-  .testimonial-person span { display: block; color: var(--text-muted); font-size: 12px; }
-  .testimonial-type { margin-left: auto; padding: 4px 8px; color: var(--crimson); background: #f9e8e4; border-radius: 999px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+  .benefits-section { background: #fff; }
+  .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; max-width: 1100px; margin: 0 auto; }
+  .benefit-card { min-height: 220px; padding: 28px; background: linear-gradient(145deg, #fff 0%, #fffaf3 100%); border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 14px 38px rgba(71,42,18,.09); }
+  .benefit-icon { font-size: 32px; margin-bottom: 14px; }
+  .benefit-card h3 { margin-bottom: 8px; color: var(--dark-navy); font-size: 18px; }
+  .benefit-card p { color: var(--text-muted); font-size: 14px; line-height: 1.7; }
+  .cities-cta { position: relative; margin-top: 26px; text-align: center; }
+  .cities-cta a { display: inline-flex; width: auto; }
 
-  /* FOR MANDLIES / DEVOTEES */
+  /* FOR MANDLIS / DEVOTEES */
   .for-section { background: var(--cream); padding: 72px 5%; }
   .for-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 32px; align-items: center; max-width: 1100px; margin: 0 auto; }
   .for-card { background: var(--warm-white); border-radius: 14px; padding: 36px 32px; }
@@ -278,7 +237,7 @@
   .for-card ul li { font-size: 14px; color: var(--text-muted); padding: 4px 0; display: flex; align-items: center; gap: 8px; }
   .for-card ul li::before { content: '✓'; color: var(--saffron); font-weight: 700; }
   /* ══════════════════════════════════════════════════════
-     CENTER SECTION IMAGE — kirtan mandli performing on stage
+     CENTER SECTION IMAGE — Kirtan Mandli performing on stage
      Replace src with your own photo
   ══════════════════════════════════════════════════════ */
   .for-center-img {
@@ -293,6 +252,7 @@
   }
   .btn-primary:hover { background: var(--saffron-light); }
   .for-card a.btn-primary { display: inline-block; text-decoration: none; line-height: normal; }
+  .for-card a.btn-crimson { display: inline-block; text-decoration: none; line-height: normal; }
   .for-card .btn-primary, .for-card .btn-crimson { font-family: inherit; }
   .for-card .btn-mandli-login { display: inline-block; color: var(--dark-navy); font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
   .btn-crimson {
@@ -424,6 +384,7 @@
   .cta-banner > * { position: relative; z-index: 1; }
   .cta-banner h2 { font-family: 'Playfair Display', serif; font-size: clamp(24px, 3vw, 36px); color: #fff; max-width: 420px; }
   .cta-banner p { color: rgba(255,255,255,.7); font-size: 15px; margin: 12px 0 28px; max-width: 400px; }
+  .cta-banner a.btn-primary { display: inline-block; text-decoration: none; }
   .cta-badges { display: flex; gap: 32px; flex-wrap: wrap; }
   .cta-badge { text-align: center; color: rgba(255,255,255,.85); }
   .cta-badge span.icon { font-size: 32px; display: block; margin-bottom: 6px; }
@@ -497,17 +458,14 @@
     .mobile-nav-cta a { background: var(--dark-navy); color: #fff; text-align: center; }
   }
   @media (max-width: 900px) {
-    .testimonials-grid { grid-template-columns: 1fr 1fr; }
-    .testimonial-card:last-child { grid-column: 1 / -1; }
+    .benefits-grid { grid-template-columns: 1fr 1fr; }
+    .benefit-card:last-child { grid-column: 1 / -1; }
     .for-grid { grid-template-columns: 1fr; }
     .for-center-img { width: 100%; height: 220px; }
     .gallery-grid { grid-template-columns: repeat(3, 1fr); }
     .home-grid { grid-template-columns: 1fr; }
     .cities-grid { grid-template-columns: repeat(3, 1fr); }
-    .hero-qr-card { position: static; transform: none; margin-top: 30px; }
-    .app-install-callout, .app-install-callout:hover { position: static; max-width: 300px; margin-top: 28px; transform: none; }
-    .app-install-arrow { transform: rotate(90deg); animation: pointToQrMobile 1.15s ease-in-out infinite, arrowGlow 2s ease-out infinite; }
-    @keyframes pointToQrMobile { 0%, 100% { transform: rotate(90deg) translateX(0); } 50% { transform: rotate(90deg) translateX(9px); } }
+    .hero-qr-card { display: none; }
     .hero { flex-direction: column; align-items: flex-start; }
     .footer-grid { grid-template-columns: 1fr 1fr; }
     .steps-row { flex-wrap: wrap; gap: 24px; }
@@ -528,8 +486,8 @@
     .mobile-nav-cta a { background: var(--dark-navy); color: #fff; text-align: center; }
   }
   @media (max-width: 600px) {
-    .testimonials-grid { grid-template-columns: 1fr; }
-    .testimonial-card:last-child { grid-column: auto; }
+    .benefits-grid { grid-template-columns: 1fr; }
+    .benefit-card:last-child { grid-column: auto; }
     .launch-ticker { min-height: 45px; }
     .launch-message { gap: 9px; padding: 8px 22px; font-size: 12px; }
     .launch-ticker::before, .launch-ticker::after { display: none; }
@@ -554,7 +512,7 @@
     .faq-answer { padding: 0 56px 18px 16px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .launch-ticker-track, .launch-dot, .app-install-arrow, .app-install-callout::after { animation: none; }
+    .launch-ticker-track, .launch-dot { animation: none; }
   }
 </style>
 </head>
@@ -596,7 +554,7 @@
     <li><a href="#home" class="active">Home</a></li>
     <li><a href="#about">About Us</a></li>
     <li><a href="#cities">Available Cities</a></li>
-    <li><a href="#mandlies">For Mandlies</a></li>
+    <li><a href="#mandlies">For Mandlis</a></li>
     <li><a href="#gallery">Gallery</a></li>
     <li><a href="#app-preview">App Preview</a></li>
     <li><a href="#how">How It Works</a></li>
@@ -605,9 +563,9 @@
     <li><a href="#contact">Contact Us</a></li>
     <li><a href="https://dashboard.kirtanconnect.in/mandli-registration">Register your Mandli</a></li>
     <li><a href="https://dashboard.kirtanconnect.in/mandli/login">Mandli login</a></li>
-    <li class="mobile-nav-cta"><a href="#app-download">Book Mandli</a></li>
+    <li class="mobile-nav-cta"><a href="https://play.google.com/store/apps/details?id=com.kirtanconnect.app" data-ga-event="book_mandli_click" data-ga-location="mobile_navigation">Book Mandli</a></li>
   </ul>
-  <button class="btn-book-nav" data-ga-event="book_mandli_click" data-ga-location="navigation" onclick="document.getElementById('app-download').scrollIntoView({behavior:'smooth'})">Book Mandli</button>
+  <a class="btn-book-nav" href="https://play.google.com/store/apps/details?id=com.kirtanconnect.app" target="_blank" rel="noopener noreferrer" data-ga-event="book_mandli_click" data-ga-location="navigation">Book Mandli</a>
   <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false" data-menu-toggle>
     <span></span><span></span><span></span>
   </button>
@@ -642,17 +600,18 @@
 -->
 <section class="hero" id="home">
   <div class="hero-content">
-    <h1>Divine Music.<br>Blessed Moments.<br><span>Lifelong Memories.</span></h1>
-    <p>Bring the power of kirtan to your home. Book experienced kirtan mandlies for your spiritual gatherings, festivals and special occasions.</p>
+    <h1>Find a Kirtan Mandli<br>for Your Occasion.<br><span>Bhajan, Satsang &amp; Jagran.</span></h1>
+    <p>Discover Mandlis in six currently listed Rajasthan cities, explore their profiles, and send a booking request through the Kirtan Connect Android app.</p>
+    <p class="hero-hindi-note" lang="hi">ऐप में शहर चुनें, मंडली देखें और बुकिंग अनुरोध भेजें।</p>
     <div class="hero-btns">
+      <a class="btn-hero btn-hero-book" href="https://play.google.com/store/apps/details?id=com.kirtanconnect.app" target="_blank" rel="noopener noreferrer" data-ga-event="book_mandli_click" data-ga-location="hero">
+        <span class="btn-hero-icon">🎵</span>
+        <span class="btn-hero-label">Find a Mandli<small>Free Android app</small></span>
+      </a>
       <a class="btn-hero btn-hero-register" href="https://dashboard.kirtanconnect.in/mandli-registration" data-ga-event="register_mandli_click" data-ga-location="hero">
         <span class="btn-hero-icon">👥</span>
-        <span class="btn-hero-label">Register Mandli<small>For Local Mandlies</small></span>
+        <span class="btn-hero-label">Register Mandli<small>For Local Mandlis</small></span>
       </a>
-      <button class="btn-hero btn-hero-book" data-ga-event="book_mandli_click" data-ga-location="hero" onclick="document.getElementById('app-download').scrollIntoView({behavior:'smooth'})">
-        <span class="btn-hero-icon">🎵</span>
-        <span class="btn-hero-label">Book Mandli<small>For Devotees</small></span>
-      </button>
     </div>
   </div>
 
@@ -664,14 +623,6 @@
     ║    height:130px;border-radius:8px;" alt="App QR">      ║
     ╚══════════════════════════════════════════════════════════╝
   -->
-  <a class="app-install-callout" href="https://play.google.com/store/apps/details?id=com.kirtanconnect.app" target="_blank" rel="noopener noreferrer" data-ga-event="play_store_click" data-ga-location="hero_callout" aria-label="Download the Kirtan Connect app on Google Play">
-    <span class="app-install-text">
-      <span class="app-install-eyebrow">&#10022; Free on Google Play</span>
-      <span class="app-install-title">Download the app</span>
-      <span class="app-install-sub">Install the Kirtan Connect app</span>
-    </span>
-    <span class="app-install-arrow" aria-hidden="true">&#10132;</span>
-  </a>
   <div class="hero-qr-card" id="app-download">
     <h4>Book Mandli on<br>Our Android App</h4>
     <p>Scan to Download</p>
@@ -696,33 +647,33 @@
     <div class="why-card">
       <div class="why-icon">👥</div>
       <h3>Authentic &amp; Devotional</h3>
-      <p>Connect with authentic kirtan mandlies who uphold the tradition of bhakti.</p>
+      <p>Connect with authentic Kirtan Mandlis who uphold the tradition of bhakti.</p>
     </div>
     <div class="why-card">
       <div class="why-icon">📅</div>
       <h3>Easy &amp; Convenient</h3>
-      <p>Search, connect and book your mandli easily through our app.</p>
+      <p>Search, connect and book your Mandli easily through our app.</p>
     </div>
     <div class="why-card">
       <div class="why-icon">✅</div>
-      <h3>Verified Mandlies</h3>
-      <p>All mandlies are verified for quality, reliability and devotional experience.</p>
+      <h3>Verified Profiles</h3>
+      <p>Look for the verified badge on Mandli profiles that have completed our verification process.</p>
     </div>
     <div class="why-card">
       <div class="why-icon">📍</div>
       <h3>Local &amp; Trusted</h3>
-      <p>Find mandlies in your area and support local devotional communities.</p>
+      <p>Find Mandlis in your area and support local devotional communities.</p>
     </div>
   </div>
 </section>
 
-<!-- ───── FOR MANDLIES / DEVOTEES ───── -->
+<!-- ───── FOR MANDLIS / DEVOTEES ───── -->
 <!-- Testimonial layout preview. Replace with consented, genuine reviews after launch. -->
 <section class="cities-section" id="cities" aria-labelledby="cities-title">
   <div class="section-title">
-    <h2 id="cities-title">Available Across Rajasthan</h2>
+    <h2 id="cities-title">Serving Rajasthan, Expanding to Uttar Pradesh &amp; Delhi NCR</h2>
     <div class="divider-icon" aria-hidden="true">⌖</div>
-    <p>Find and connect with Kirtan Mandlis currently serving these cities through the Kirtan Connect app.</p>
+    <p>Find Mandlis in our currently listed Rajasthan cities. We’re expanding coverage to Uttar Pradesh and Delhi NCR, including Noida and Gurugram (Gurgaon).</p>
   </div>
   <div class="cities-grid">
     <article class="city-card"><span class="city-card-icon" aria-hidden="true">●</span><h3>Jaipur</h3></article>
@@ -733,45 +684,32 @@
     <article class="city-card"><span class="city-card-icon" aria-hidden="true">●</span><h3>Jodhpur</h3></article>
   </div>
   <p class="cities-note">More cities will be added as the Kirtan Connect community grows.</p>
+  <div class="cities-cta">
+    <a class="btn-google-play" href="https://play.google.com/store/apps/details?id=com.kirtanconnect.app" target="_blank" rel="noopener noreferrer" data-ga-event="city_availability_click" data-ga-location="cities">Check availability in the app</a>
+  </div>
 </section>
 
-<section class="testimonials-section" aria-labelledby="community-voices-title">
+<section class="benefits-section" aria-labelledby="booking-benefits-title">
   <div class="section-title">
-    <h2 id="community-voices-title">Voices of Our Community</h2>
+    <h2 id="booking-benefits-title">A Clearer Way to Find a Mandli</h2>
     <div class="divider-icon">🙏</div>
-    <p class="testimonials-intro">A preview of how stories from devotees and Mandlis will be celebrated on Kirtan Connect.</p>
-    <span class="sample-content-note">✦ Sample content — authentic reviews coming after launch</span>
+    <p>Explore local profiles and send a request, then confirm the event details directly with your chosen Mandli.</p>
   </div>
-  <div class="testimonials-grid">
-    <article class="testimonial-card">
-      <div class="testimonial-quote" aria-hidden="true">“</div>
-      <div class="testimonial-stars" aria-label="Sample five-star design">★★★★★</div>
-      <p class="testimonial-copy">The booking journey felt simple and respectful. Finding a local Mandli for our family Bhajan Sandhya became effortless.</p>
-      <div class="testimonial-person">
-        <div class="testimonial-avatar" aria-hidden="true">AS</div>
-        <div><strong>Aarav Sharma</strong><span>Sample devotee • Jaipur</span></div>
-        <span class="testimonial-type">Customer</span>
-      </div>
+  <div class="benefits-grid">
+    <article class="benefit-card">
+      <div class="benefit-icon" aria-hidden="true">🔎</div>
+      <h3>Explore Mandli Profiles</h3>
+      <p>Review service details, photos and locations before choosing whom to contact.</p>
     </article>
-    <article class="testimonial-card">
-      <div class="testimonial-quote" aria-hidden="true">“</div>
-      <div class="testimonial-stars" aria-label="Sample five-star design">★★★★★</div>
-      <p class="testimonial-copy">A thoughtful platform for presenting our seva, availability and devotional programs to families in our own city.</p>
-      <div class="testimonial-person">
-        <div class="testimonial-avatar" aria-hidden="true">RM</div>
-        <div><strong>Radhe Madhav Mandli</strong><span>Sample Mandli • Udaipur</span></div>
-        <span class="testimonial-type">Mandli</span>
-      </div>
+    <article class="benefit-card">
+      <div class="benefit-icon" aria-hidden="true">📋</div>
+      <h3>Send a Booking Request</h3>
+      <p>Share your occasion, city and preferred date through the Kirtan Connect app.</p>
     </article>
-    <article class="testimonial-card">
-      <div class="testimonial-quote" aria-hidden="true">“</div>
-      <div class="testimonial-stars" aria-label="Sample five-star design">★★★★★</div>
-      <p class="testimonial-copy">The availability calendar and transparent booking status give families confidence while planning an auspicious occasion.</p>
-      <div class="testimonial-person">
-        <div class="testimonial-avatar" aria-hidden="true">MK</div>
-        <div><strong>Meera Kapoor</strong><span>Sample devotee • Jodhpur</span></div>
-        <span class="testimonial-type">Customer</span>
-      </div>
+    <article class="benefit-card">
+      <div class="benefit-icon" aria-hidden="true">🤝</div>
+      <h3>Confirm Details Directly</h3>
+      <p>Discuss availability, event details and any honorarium with the Mandli. Kirtan Connect does not process payments.</p>
     </article>
   </div>
 </section>
@@ -781,10 +719,10 @@
     <!-- Left card -->
     <div class="for-card">
       <div class="for-icon">👥</div>
-      <h3>For Local Mandlies</h3>
+      <h3>For Local Mandlis</h3>
       <p>Grow your devotional seva and reach more devotees.</p>
       <ul>
-        <li>Create your mandli profile</li>
+        <li>Create your Mandli profile</li>
         <li>Show your services &amp; areas</li>
         <li>Get more bookings</li>
         <li>Build your reputation</li>
@@ -808,13 +746,13 @@
       <h3>For Devotees</h3>
       <p>Invite divine kirtan to your home and make every occasion blessed.</p>
       <ul>
-        <li>Find mandlies near you</li>
+        <li>Find Mandlis near you</li>
         <li>Check availability</li>
         <li>Book easily on our app</li>
         <li>Enjoy blissful kirtan</li>
       </ul>
-      <button class="btn-crimson" data-ga-event="book_mandli_click" data-ga-location="mandli_section" onclick="document.getElementById('app-download').scrollIntoView({behavior:'smooth'})">Book Mandli Now</button>
-      <p style="font-size:12px;color:var(--text-muted);margin-top:8px;">Scan QR in the header</p>
+      <a class="btn-crimson" href="https://play.google.com/store/apps/details?id=com.kirtanconnect.app" target="_blank" rel="noopener noreferrer" data-ga-event="book_mandli_click" data-ga-location="mandli_section">Find a Mandli in the app</a>
+      <p style="font-size:12px;color:var(--text-muted);margin-top:8px;">Free download. Any honorarium is agreed directly with the Mandli.</p>
     </div>
   </div>
 </section>
@@ -936,7 +874,7 @@
 
   </div>
   <div class="gallery-cta">
-    <button class="btn-navy">View Full Gallery</button>
+    <a class="btn-navy" href="https://play.google.com/store/apps/details?id=com.kirtanconnect.app" target="_blank" rel="noopener noreferrer" data-ga-event="book_mandli_click" data-ga-location="gallery">Find a Mandli</a>
   </div>
 </section>
 
@@ -964,7 +902,7 @@
       <h3>Explore Profiles</h3><p>View Mandli services and devotional moments</p>
     </article>
     <article class="app-screenshot-card">
-      <div class="app-screenshot-frame"><img src="images/app-screenshots/request-booking.png" alt="Request a Mandli booking with contact number partially masked" width="843" height="1872" loading="lazy"></div>
+      <div class="app-screenshot-frame"><img src="images/app-screenshots/request-booking.png" alt="Booking request form preview with personal details blurred" width="843" height="1872" loading="lazy"></div>
       <h3>Request a Booking</h3><p>Share your event details with a Mandli</p>
     </article>
     <article class="app-screenshot-card">
@@ -972,7 +910,7 @@
       <h3>Nearby Events</h3><p>Find public devotional events in your city</p>
     </article>
     <article class="app-screenshot-card">
-      <div class="app-screenshot-frame"><img src="images/app-screenshots/customer-bookings.png" alt="Customer upcoming bookings screen with contact number partially masked" width="843" height="1872" loading="lazy"></div>
+      <div class="app-screenshot-frame"><img src="images/app-screenshots/customer-bookings.png" alt="Customer bookings preview with contact details and event locations blurred" width="843" height="1872" loading="lazy"></div>
       <h3>Manage Bookings</h3><p>Keep event details organised in one place</p>
     </article>
     <article class="app-screenshot-card">
@@ -980,7 +918,7 @@
       <h3>Stay Connected</h3><p>Follow updates from the devotional community</p>
     </article>
     <article class="app-screenshot-card">
-      <div class="app-screenshot-frame"><img src="images/app-screenshots/customer-profile.png" alt="Customer profile screen with contact number partially masked" width="843" height="1872" loading="lazy"></div>
+      <div class="app-screenshot-frame"><img src="images/app-screenshots/customer-profile.png" alt="Customer profile preview with personal information blurred" width="843" height="1872" loading="lazy"></div>
       <h3>Your Profile</h3><p>Personalise your Kirtan Connect experience</p>
     </article>
     <article class="app-screenshot-card">
@@ -1015,7 +953,7 @@
     <div class="step">
       <div class="step-icon-wrap">🔍</div>
       <h4>1. Search</h4>
-      <p>Enter your city and event date to find available mandlies.</p>
+      <p>Enter your city and event date to find available Mandlis.</p>
     </div>
     <div class="step">
       <div class="step-icon-wrap">📅</div>
@@ -1024,8 +962,8 @@
     </div>
     <div class="step">
       <div class="step-icon-wrap">📋</div>
-      <h4>3. Book</h4>
-      <p>Confirm your booking securely through our easy process.</p>
+      <h4>3. Send a Request</h4>
+      <p>Share your event details, then confirm availability and arrangements directly with the Mandli.</p>
     </div>
     <div class="step">
       <div class="step-icon-wrap">🎵</div>
@@ -1050,7 +988,7 @@
     <div class="faq-list">
       <details class="faq-item">
         <summary class="faq-question">How does booking a Kirtan Mandli work?</summary>
-        <div class="faq-answer">Search for Mandlis by city and event date, review their profile and availability, then send a booking request through the app. The booking is confirmed after you and the Mandli mutually agree on the event details.</div>
+        <div class="faq-answer">Search by city and event date, review Mandli profiles, and send a booking request through the app. If the Mandli is available, agree on the event details and honorarium directly with them. Kirtan Connect does not collect or process payments.</div>
       </details>
       <details class="faq-item">
         <summary class="faq-question">Are Mandlis on Kirtan Connect verified?</summary>
@@ -1066,7 +1004,7 @@
       </details>
       <details class="faq-item">
         <summary class="faq-question">Which cities are currently supported?</summary>
-        <div class="faq-answer">Coverage depends on where registered Mandlis are currently available and continues to expand. Search your city in the app to see the latest local availability; if no Mandli appears yet, please check again as new communities join.</div>
+        <div class="faq-answer">The website currently lists Jaipur, Udaipur, Ajmer, Sri Ganganagar, Bikaner and Jodhpur. Availability can change as Mandlis join. Uttar Pradesh and Delhi NCR are expansion areas; search your city in the app for current listings.</div>
       </details>
       <details class="faq-item">
         <summary class="faq-question">How can a Mandli register?</summary>
@@ -1084,12 +1022,12 @@
   <div>
     <h2>Make Your Occasion Divine</h2>
     <p>Whether it's a birthday, griha pravesh, anniversary, or any auspicious occasion – let the holy name fill your home with peace and joy.</p>
-    <button class="btn-primary" data-ga-event="book_mandli_click" data-ga-location="faq_cta" onclick="document.getElementById('app-download').scrollIntoView({behavior:'smooth'})">Book a Kirtan Mandli Now</button>
+    <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.kirtanconnect.app" target="_blank" rel="noopener noreferrer" data-ga-event="book_mandli_click" data-ga-location="faq_cta">Find a Kirtan Mandli</a>
   </div>
   <div class="cta-badges">
-    <div class="cta-badge"><span class="icon">✅</span><p>Trusted &amp; Verified<br>Mandlies</p></div>
-    <div class="cta-badge"><span class="icon">🎧</span><p>Dedicated<br>Support</p></div>
-    <div class="cta-badge"><span class="icon">⭐</span><p>Devotional<br>Experience</p></div>
+    <div class="cta-badge"><span class="icon">📍</span><p>Check local<br>availability</p></div>
+    <div class="cta-badge"><span class="icon">📋</span><p>Send a booking<br>request</p></div>
+    <div class="cta-badge"><span class="icon">🤝</span><p>Coordinate directly<br>with your Mandli</p></div>
   </div>
 </div>
 
@@ -1101,7 +1039,7 @@
         <img class="nav-logo-icon" src="images/app-icon.png" alt="Kirtan Connect logo" width="42" height="42">
         <span class="nav-logo-text">Kirtan Connect</span>
       </div>
-      <p>Connecting devotees and kirtan mandlies to spread the holy name and devotion through music.</p>
+      <p>Connecting devotees and Kirtan Mandlis to spread the holy name and devotion through music.</p>
       <a class="footer-email" href="mailto:connectbykirtan@gmail.com" aria-label="Email Kirtan Connect" data-ga-event="support_email_click" data-ga-location="footer">
         <span aria-hidden="true">✉</span> connectbykirtan@gmail.com
       </a>
@@ -1124,7 +1062,7 @@
       <ul>
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About Us</a></li>
-        <li><a href="#mandlies">For Mandlies</a></li>
+        <li><a href="#mandlies">For Mandlis</a></li>
         <li><a href="#gallery">Gallery</a></li>
         <li><a href="#how">How It Works</a></li>
         <li><a href="#contact">Contact Us</a></li>
@@ -1133,19 +1071,18 @@
       </ul>
     </div>
     <div class="footer-col">
-      <h4>For Mandlies</h4>
+      <h4>For Mandlis</h4>
       <ul>
         <li><a href="https://dashboard.kirtanconnect.in/mandli-registration" data-ga-event="register_mandli_click" data-ga-location="footer">Register your Mandli</a></li>
         <li><a href="https://dashboard.kirtanconnect.in/mandli/login">Mandli login</a></li>
-        <li><a href="#">Mandli Guidelines</a></li>
-        <li><a href="#">Benefits</a></li>
+        <li><a href="#mandlies">Mandli benefits</a></li>
         <li><a href="#faq">FAQs</a></li>
       </ul>
     </div>
     <div class="footer-col">
       <h4>For Devotees</h4>
       <ul>
-        <li><a href="#">How to Book</a></li>
+        <li><a href="#how">How to Book</a></li>
         <li><a href="#faq">FAQs</a></li>
       </ul>
     </div>
@@ -1324,7 +1261,7 @@
 
     ticker.addEventListener('click', () => {
       if (ticker.classList.contains('is-live')) {
-        document.getElementById('app-download')?.scrollIntoView({ behavior: 'smooth' });
+        window.location.href = 'https://play.google.com/store/apps/details?id=com.kirtanconnect.app';
       }
     });
 
